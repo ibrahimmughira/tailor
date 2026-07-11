@@ -1,0 +1,201 @@
+<p-toast position="top-left"></p-toast>
+<div class="p-4 max-w-2xl mx-auto">
+  <p-card styleClass="shadow-md">
+    <form [formGroup]="form" class="flex flex-col gap-6">
+      <h2 class="text-xl font-bold text-center">تعديل مكوّن</h2>
+
+      <!-- مؤشر التحميل -->
+      <!-- @if (loading()) {
+        <div class="flex justify-content-center">
+          <p-progressSpinner></p-progressSpinner>
+        </div>
+      } -->
+      <!-- الفئة -->
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-medium">الفئة <span class="text-red-500">*</span></label>
+        <p-select
+          [options]="categories()"
+          optionLabel="name"
+          optionValue="id"
+          formControlName="categoryId"
+          placeholder="اختر الفئة"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <!-- اسم المكوّن -->
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-medium">الاسم / الوصف <span class="text-red-500">*</span></label>
+        <input
+          pInputText
+          formControlName="name"
+          class="w-full"
+          placeholder="مثال: قماش قطني أبيض"
+        />
+      </div>
+
+      <!-- الكمية والوحدة -->
+      <div class="grid grid-cols-3 gap-4">
+        <div class="col-span-2 flex flex-col gap-1">
+          <label class="text-sm font-medium">الكمية <span class="text-red-500">*</span></label>
+          <p-inputNumber formControlName="quantity" [min]="1" styleClass="w-full"></p-inputNumber>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-medium">الوحدة</label>
+          <p-select [options]="unitTypes" formControlName="unit" styleClass="w-full"></p-select>
+        </div>
+      </div>
+
+      <!-- صورة المكوّن -->
+      <div class="flex flex-col gap-2">
+        <label class="text-sm font-medium">صورة المكوّن</label>
+        @if (imagePreview()) {
+          <div class="flex items-center gap-3">
+            <img [src]="imagePreview()" class="w-16 h-16 object-cover rounded border" />
+            <button
+              pButton
+              type="button"
+              icon="pi pi-times"
+              class="p-button-rounded p-button-danger p-button-text p-button-sm"
+              (click)="onRemoveCurrentImage()"
+              pTooltip="إزالة الصورة"
+            ></button>
+          </div>
+        }
+        @if (!imagePreview() && !removeImage()) {
+          <p-tag severity="info" value="لا توجد صورة" styleClass="text-xs"></p-tag>
+        }
+        @if (removeImage()) {
+          <p-tag severity="warn" value="سيتم حذف الصورة الحالية" styleClass="text-xs"></p-tag>
+        }
+        <p-fileUpload
+          mode="basic"
+          name="image"
+          accept="image/*"
+          [maxFileSize]="1000000"
+          (onSelect)="onImageUpload($event)"
+          chooseLabel="تغيير الصورة"
+          styleClass="p-button-outlined"
+        >
+        </p-fileUpload>
+      </div>
+
+      <p-divider></p-divider>
+
+      <!-- الخصائص -->
+      <div class="flex flex-col gap-3">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-medium">الخصائص</h3>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-plus"
+            label="إضافة خاصية"
+            (click)="addAttribute()"
+          ></button>
+        </div>
+
+        <div formArrayName="attributes" class="space-y-3">
+          @for (attr of attributesArray.controls; track $index; let i = $index) {
+            <p-panel [toggleable]="true" [header]="attr.value.name" [collapsed]="true">
+              <div
+                [formGroup]="$any(attr)"
+                class="grid grid-cols-12 gap-3 items-start"
+              >
+                <!-- اسم الخاصية -->
+                <div class="col-span-3 flex flex-col gap-1">
+                  <label class="text-xs">الاسم</label>
+                  <input pInputText formControlName="name" placeholder="اللون" class="w-full" />
+                </div>
+                <!-- نوع البيانات -->
+                <div class="col-span-3 flex flex-col gap-1">
+                  <label class="text-xs">النوع</label>
+                  <p-select
+                    [options]="formFieldTypes"
+                    formControlName="dataType"
+                    placeholder="اختر النوع"
+                    styleClass="w-full"
+                  ></p-select>
+                </div>
+                <!-- القيمة (حسب النوع) -->
+                <div class="col-span-5 flex flex-col gap-1">
+                  <label class="text-xs">القيمة</label>
+                  @if ($any(attr).get('dataType')?.value === 'Color') {
+                    <div class="flex items-center gap-2">
+                      <p-colorPicker
+                        [formControl]="$any(attr).get('value')"
+                        format="hex"
+                        [style]="{ width: '36px', height: '36px' }"
+                      ></p-colorPicker>
+                      <input
+                        pInputText
+                        [formControl]="$any(attr).get('value')"
+                        placeholder="#FFFFFF"
+                        class="w-24"
+                      />
+                    </div>
+                  } @else if ($any(attr).get('dataType')?.value === 'Select') {
+                    <div class="flex flex-col gap-2">
+                      <input
+                        pInputText
+                        [value]="$any(attr).get('optionsInput')?.value"
+                        (input)="onOptionsInput(i, $event)"
+                        placeholder="أدخل خيارات مفصولة بفاصلة"
+                        class="w-full text-sm"
+                      />
+                      @if ($any(attr).get('options')?.value?.length) {
+                        <div class="flex flex-wrap gap-1">
+                          @for (opt of $any(attr).get('options')?.value; track opt) {
+                            <p-tag [value]="opt" styleClass="text-xs"></p-tag>
+                          }
+                        </div>
+                        <p-select
+                          [options]="$any(attr).get('options')?.value"
+                          [formControl]="$any(attr).get('value')"
+                          placeholder="اختر قيمة"
+                          styleClass="w-full"
+                        ></p-select>
+                      }
+                    </div>
+                  } @else {
+                    <input
+                      pInputText
+                      formControlName="value"
+                      placeholder="أدخل القيمة"
+                      class="w-full"
+                    />
+                  }
+                </div>
+                <!-- حذف -->
+                <div class="col-span-1 pt-5">
+                  <button
+                    pButton
+                    type="button"
+                    icon="pi pi-trash"
+                    class="p-button-rounded p-button-danger p-button-text p-button-sm"
+                    (click)="removeAttribute(i)"
+                  ></button>
+                </div>
+              </div>
+            </p-panel>
+          }
+        </div>
+      </div>
+
+      <!-- أزرار الحفظ والإلغاء -->
+      <div class="flex justify-center gap-3 mt-2 w-full">
+        <p-button
+          label="إلغاء"
+          icon="pi pi-times"
+          (onClick)="onCancel()"
+          text
+        ></p-button>
+        <p-button
+          label="حفظ التعديلات"
+          [disabled]="form.invalid || submitting()"
+          (onClick)="onSubmit()"
+        ></p-button>
+      </div>
+    </form>
+  </p-card>
+</div>

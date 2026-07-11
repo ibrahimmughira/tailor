@@ -1,0 +1,75 @@
+<p-toast position="top-left"></p-toast>
+<div class="p-4 max-w-3xl mx-auto">
+  <p-card styleClass="shadow-md">
+    <form [formGroup]="form" class="flex flex-col gap-6">
+      <h2 class="text-xl font-bold text-center">إعداد مقاسات الفئة</h2>
+
+      <!-- اختيار الفئة -->
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-medium">الفئة (ملبس) <span class="text-red-500">*</span></label>
+        <p-select
+          [options]="garmentCategories()"
+          optionLabel="label"
+          optionValue="value"
+          formControlName="categoryId"
+          placeholder="اختر الفئة"
+          (onChange)="onCategoryChange($event.value)"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <!-- المحتوى بعد اختيار الفئة -->
+      @if (selectedCategoryId()) {
+        <div class="flex flex-col gap-4">
+          <!-- عنوان ثانوي يوضح الفئة المختارة -->
+          <div class="bg-blue-50 text-blue-700 px-4 py-2 rounded-lg text-sm">
+            الفئة المحددة: <strong>{{ getSelectedCategoryName() }}</strong>
+          </div>
+
+          <!-- قائمة نقل المقاسات -->
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-medium">المقاسات المطلوبة لهذه الفئة</label>
+            <p-pickList
+              [source]="pickListModel.source"
+              [target]="pickListModel.target"
+              sourceHeader="المتاحة"
+              targetHeader="المختارة"
+              [showSourceFilter]="false"
+              [showTargetFilter]="false"
+              [responsive]="true"
+            >
+              <ng-template let-measurement pTemplate="item">
+                <div class="flex align-items-center gap-2">
+                  <img
+                    [src]="getImageSrc(measurement)+'.jpg'"
+                    [alt]="measurement"
+                    class="w-8 h-8 rounded border"
+                    onError="this.src='assets/measurements/default.png'"
+                  />
+                  <span>{{ measurement }}</span>
+                </div>
+              </ng-template>
+            </p-pickList>
+            <small class="text-gray-500">انقل المقاسات المطلوبة من اليسار إلى اليمين</small>
+          </div>
+
+          <!-- زر الحفظ -->
+          <div class="flex justify-center mt-2">
+            <p-button
+              label="حفظ المقاسات"
+              severity="success"
+              (onClick)="saveMeasurements()"
+            ></p-button>
+          </div>
+        </div>
+      } @else {
+        <!-- رسالة عند عدم اختيار فئة -->
+        <div
+          class="text-center bg-gray-50 border border-dashed border-gray-300 rounded-lg p-6 text-gray-500"
+        >
+          الرجاء اختيار فئة الملابس أولاً لتتمكن من تحديد المقاسات المطلوبة.
+        </div>
+      }
+    </form>
+  </p-card>
+</div>

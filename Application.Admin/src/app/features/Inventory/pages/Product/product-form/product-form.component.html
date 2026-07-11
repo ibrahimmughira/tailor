@@ -1,0 +1,152 @@
+<p-toast position="top-left"></p-toast>
+<div class="p-4 max-w-3xl mx-auto">
+  <p-card styleClass="shadow-md">
+    <form [formGroup]="form" class="flex flex-col gap-6">
+      <h2 class="text-xl font-bold text-center">{{ isEditMode() ? 'تعديل منتج' : 'إضافة منتج جديد' }}</h2>
+
+      <!-- Basic Info -->
+      <div class="flex flex-col gap-1">
+        <label>اسم المنتج <span class="text-red-500">*</span></label>
+        <input pInputText formControlName="name" class="w-full" />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label>الوصف</label>
+        <input pInputText formControlName="description" class="w-full" />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label>رابط الصورة</label>
+        <input pInputText formControlName="imageUrl" class="w-full" />
+      </div>
+
+      <p-divider></p-divider>
+
+      <!-- Product Components -->
+      <div class="flex flex-col gap-3">
+        <div class="flex justify-content-between">
+          <h3>المكونات الأساسية</h3>
+          <button pButton type="button" icon="pi pi-plus" label="إضافة مكون"
+            class="p-button-sm p-button-outlined" (click)="addProductComponent()"></button>
+        </div>
+        <div formArrayName="productComponents" class="space-y-2">
+          @for (comp of productComponentsArray.controls; track i; let i = $index) {
+            <div [formGroup]="$any(comp)" class="grid grid-cols-4 gap-2 items-end border p-2 rounded">
+              <div class="col-span-2">
+                <label class="text-xs">المكون</label>
+                <p-select [options]="components()" optionLabel="name" optionValue="id"
+                  formControlName="componentId" styleClass="w-full"></p-select>
+              </div>
+              <div>
+                <label class="text-xs">الكمية</label>
+                <p-inputNumber formControlName="quantity" styleClass="w-full"></p-inputNumber>
+              </div>
+              <div class="flex items-center gap-2">
+                <p-checkbox formControlName="isOptional" [binary]="true"></p-checkbox>
+                <label class="text-xs">اختياري</label>
+                <button pButton icon="pi pi-trash" class="p-button-rounded p-button-danger p-button-text p-button-sm"
+                  (click)="removeProductComponent(i)"></button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <p-divider></p-divider>
+
+      <!-- Design Options -->
+      <div class="flex flex-col gap-3">
+        <div class="flex justify-content-between">
+          <h3>خيارات التصميم</h3>
+          <button pButton type="button" icon="pi pi-plus" label="إضافة خيار"
+            class="p-button-sm p-button-outlined" (click)="addDesignOption()"></button>
+        </div>
+        <div formArrayName="designOptions" class="space-y-4">
+          @for (opt of designOptionsArray.controls; track i; let i = $index) {
+            <div [formGroup]="$any(opt)" class="p-3 border rounded">
+              <div class="grid grid-cols-3 gap-3 mb-3">
+                <div>
+                  <label class="text-xs">اسم الخيار</label>
+                  <input pInputText formControlName="name" class="w-full" />
+                </div>
+                <div>
+                  <label class="text-xs">النوع</label>
+                  <p-select [options]="['Select','Boolean','MultiSelect']" formControlName="optionType"
+                    styleClass="w-full"></p-select>
+                </div>
+                <div class="flex items-center gap-2">
+                  <p-checkbox formControlName="isRequired" [binary]="true"></p-checkbox>
+                  <label class="text-xs">إجباري</label>
+                  <button pButton icon="pi pi-trash" class="p-button-rounded p-button-danger p-button-text p-button-sm"
+                    (click)="removeDesignOption(i)"></button>
+                </div>
+              </div>
+
+              <!-- Values of this Option -->
+              <div formArrayName="values" class="ml-4 space-y-2">
+                <div class="flex justify-content-between mb-2">
+                  <span class="text-sm font-medium">القيم الممكنة</span>
+                  <button pButton type="button" icon="pi pi-plus" label="إضافة قيمة"
+                    class="p-button-sm p-button-outlined"
+                    (click)="addDesignOptionValue($any(opt).get('values'))"></button>
+                </div>
+                @for (val of $any(opt).get('values').controls; track j; let j = $index) {
+                  <div [formGroup]="$any(val)" class="border p-2 rounded">
+                    <div class="grid grid-cols-3 gap-2 mb-2">
+                      <div>
+                        <label class="text-xs">القيمة</label>
+                        <input pInputText formControlName="value" class="w-full" />
+                      </div>
+                      <div>
+                        <label class="text-xs">المكون المرتبط</label>
+                        <p-select [options]="components()" optionLabel="name" optionValue="id"
+                          formControlName="componentId" placeholder="اختياري" styleClass="w-full"></p-select>
+                      </div>
+                      <div>
+                        <label class="text-xs">كمية إضافية</label>
+                        <p-inputNumber formControlName="additionalQuantity" styleClass="w-full"></p-inputNumber>
+                      </div>
+                    </div>
+                    <!-- Albums -->
+                    <div formArrayName="albums" class="ml-4 space-y-1">
+                      <div class="flex justify-content-between mb-1">
+                        <span class="text-xs">الألبوم</span>
+                        <button pButton type="button" icon="pi pi-plus" label="إضافة صورة"
+                          class="p-button-sm p-button-text"
+                          (click)="addAlbum($any(val).get('albums'))"></button>
+                      </div>
+                      @for (alb of $any(val).get('albums').controls; track k; let k = $index) {
+                        <div [formGroup]="$any(alb)" class="grid grid-cols-3 gap-2 items-end">
+                          <div>
+                            <label class="text-xs">اسم</label>
+                            <input pInputText formControlName="name" class="w-full" />
+                          </div>
+                          <div>
+                            <label class="text-xs">رابط الصورة</label>
+                            <input pInputText formControlName="thumbnailUrl" class="w-full" />
+                          </div>
+                          <div>
+                            <button pButton icon="pi pi-trash" class="p-button-rounded p-button-danger p-button-text p-button-sm"
+                              (click)="removeAlbum(i, j, k)"></button>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                    <div class="text-right mt-1">
+                      <button pButton icon="pi pi-times" label="حذف القيمة"
+                        class="p-button-sm p-button-danger p-button-text"
+                        (click)="removeDesignOptionValue(i, j)"></button>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="flex justify-center gap-3">
+        <p-button label="إلغاء" severity="secondary" (onClick)="onCancel()"></p-button>
+        <p-button label="حفظ" severity="success" [disabled]="form.invalid" (onClick)="onSubmit()"></p-button>
+      </div>
+    </form>
+  </p-card>
+</div>

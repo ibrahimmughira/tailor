@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import 'primeicons/primeicons.css';
+
+/* ========================================================================================== */
+
+:root {
+  --atelier-input: 241 245 249;
+  --atelier-card: 255 255 255;
+  --atelier-gold: 217 119 6; /* تأكد من مسافات! */
+  --atelier-gold-soft: 180 83 9;
+  --atelier-white: 15 23 42;
+  --atelier-slate-bright: 30 41 59;
+  --atelier-slate-muted: 100 116 139;
+}
+
+html.dark {
+  --atelier-input: 11 15 25;
+  --atelier-card: 24 24 27;
+  --atelier-gold: 245 158 11;
+  --atelier-gold-soft: 252 211 77;
+  --atelier-white: 255 255 255;
+  --atelier-slate-bright: 241 245 249;
+  --atelier-slate-muted: 148 163 184;
+  --atelier-bg: 18 18 20;
+}
+
+/* =============================================
+   تأثيرات انتقالية للتبديل السلس بين الوضعين
+   ============================================= */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* =============================================
+   تنسيق الحوارات المخصصة (يدعم كلا الوضعين)
+   ============================================= */
+.custom-dialog {
+  &.p-dialog {
+    @apply rounded-lg shadow-xl border;
+
+    .p-dialog-header {
+      @apply border-b px-6 py-4 rounded-t-lg;
+      .p-dialog-title {
+        @apply text-lg font-semibold;
+      }
+      .p-dialog-header-icon {
+        @apply transition-colors;
+      }
+    }
+    .p-dialog-content {
+      @apply p-6;
+    }
+    .p-dialog-footer {
+      @apply border-t px-6 py-4 rounded-b-lg flex justify-end gap-2;
+    }
+  }
+}
+
+/* ألوان الوضع الفاتح للحوارات */
+
+:root .custom-dialog {
+  @apply border-gray-200;
+  .p-dialog-header {
+    @apply bg-gray-50 border-gray-200;
+    .p-dialog-title {
+      @apply text-gray-800;
+    }
+    .p-dialog-header-icon {
+      @apply text-gray-500 hover:bg-gray-200 hover:text-gray-700;
+    }
+  }
+  .p-dialog-content {
+    @apply bg-white text-gray-700;
+  }
+  .p-dialog-footer {
+    @apply bg-gray-50 border-gray-200;
+  }
+}
+
+/* ألوان الوضع الداكن للحوارات */
+html.dark .custom-dialog {
+  @apply border-gray-700;
+  .p-dialog-header {
+    @apply bg-gray-800 border-gray-700;
+    .p-dialog-title {
+      @apply text-gray-100;
+    }
+    .p-dialog-header-icon {
+      @apply text-gray-400 hover:bg-gray-700 hover:text-white;
+    }
+  }
+  .p-dialog-content {
+    @apply bg-gray-900 text-gray-200;
+  }
+  .p-dialog-footer {
+    @apply bg-gray-800 border-gray-700;
+  }
+}
+
+/* دعم RTL */
+.rtl .custom-dialog {
+  .p-dialog-header {
+    @apply flex-row-reverse;
+  }
+  .p-dialog-footer {
+    @apply flex-row-reverse;
+  }
+}

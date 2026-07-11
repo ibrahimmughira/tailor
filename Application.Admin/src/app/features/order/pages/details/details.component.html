@@ -1,0 +1,549 @@
+@if (order()) {
+  <div
+    class="w-full min-h-screen bg-[#0b0f19] text-[#d4e4fa] p-4 md:p-12 font-cairo animate-fade-in"
+  >
+    <div class="hidden md:block">
+      <button
+        class="bg-[#ffb95f] hover:bg-[#ffc174] text-[#472a00] font-bold px-6 py-1.5 rounded-full text-sm flex items-center gap-1.5 transition-all shadow-[0_0_15px_rgba(245,158,11,0.15)]"
+      >
+        رجوع <i class="pi pi-arrow-left text-sm"></i>
+      </button>
+    </div>
+    <header class="flex flex-col items-center mb-16 text-center">
+      <h1 class="text-4xl text-[#ffc174] mb-2 tracking-tight font-extrabold font-mono">
+        ATELIER NOIR
+      </h1>
+      <div
+        class="h-px w-24 bg-gradient-to-r from-transparent via-[#ffc174]/50 to-transparent mb-2"
+      ></div>
+      <p class="text-[11px] text-[#d8c3ad]/60 uppercase tracking-[0.2em] font-medium">
+        Luxury Tailoring Management
+      </p>
+    </header>
+
+    <div class="max-w-[1200px] mx-auto space-y-8">
+      <!-- #region Order Header Card -->
+      <section class="relative pt-12">
+        <div
+          class="bg-[#111726] border border-white/5 rounded-2xl p-8 md:p-12 pt-16 md:pt-12 relative overflow-visible shadow-2xl"
+        >
+          <div
+            class="absolute bottom-40 right-1/4 translate-x-1/2 md:translate-x-10 md:right-10 w-44 h-44 rounded-full border-4 border-[#f59e0b] shadow-[0_0_30px_rgba(245,158,11,0.25)] overflow-hidden bg-[#273647] z-20"
+            [ngClass]="{ 'border-red-600': order()?.status == 'Cancelled' }"
+          >
+            @if (order()?.designs!.length > 0) {
+              <img
+                [src]="order()!.designs[0].imageUrl"
+                [alt]="order()!.category"
+                class="w-full h-full object-cover"
+              />
+            } @else {
+              <div class="text-center text-sm text-slate-500">لا توجد صورة أساسية</div>
+            }
+          </div>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-right mt-16 md:mt-0"
+          >
+            <div class="space-y-3">
+              <div
+                class="inline-flex items-center gap-2 bg-[#ffc174]/10 text-[#ffc174] px-4 py-1.5 rounded-full text-xs font-bold tracking-wide"
+                [ngClass]="{ 'bg-red-600/30 text-red-600': order()?.status == 'Cancelled' }"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-[#f59e0b] animate-pulse"
+                  [ngClass]="{ 'bg-red-600': order()?.status == 'Cancelled' }"
+                ></span>
+                @if (order()!.status === 'Pending') {
+                  قيد الانتظار
+                }
+                @if (order()!.status === 'InProgress') {
+                  قيد التنفيذ
+                }
+                @if (order()!.status === 'Finished') {
+                  جاهز للتسليم
+                }
+                @if (order()!.status === 'Cancelled') {
+                  ملغي
+                }
+              </div>
+              <h2 class="text-3xl font-black text-white">
+                طلب رقم <span class="text-[#ffc174] font-mono">#{{ order()!.orderNumber }}</span>
+              </h2>
+              <p class="text-xs text-[#d8c3ad]/60 italic">التصنيف: {{ order()!.category }}</p>
+            </div>
+
+            <div class="space-y-5 md:border-r md:border-white/5 md:pr-8">
+              <div class="flex items-center justify-center md:justify-start gap-3">
+                <i class="pi pi-user text-[#ffc174]/60 text-lg"></i>
+                <div class="text-right">
+                  <p class="text-[10px] text-[#d8c3ad]/40">العميل</p>
+                  <p class="text-sm font-bold text-white">{{ order()!.customerName }}</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-center md:justify-start gap-3">
+                <i class="pi pi-phone text-[#ffc174]/60 text-lg"></i>
+                <div class="text-right">
+                  <p class="text-[10px] text-[#d8c3ad]/40">رقم الهاتف</p>
+                  <p class="text-sm font-bold text-white/90 font-mono" dir="ltr">
+                    +966 {{ order()!.customerPhone }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-5 md:border-r md:border-white/5 md:pr-8">
+              <div class="flex items-center justify-center md:justify-start gap-3">
+                <i class="pi pi-calendar text-[#ffc174]/60 text-lg"></i>
+                <div class="text-right">
+                  <p class="text-[10px] text-[#d8c3ad]/40">تاريخ الطلب</p>
+                  <p class="text-xs font-bold text-white/80 font-mono">
+                    {{ order()!.createdAt | date: 'dd يونيو yyyy' }}
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center justify-center md:justify-start gap-3">
+                <i class="pi pi-clock text-[#ffb4ab]/60 text-lg"></i>
+                <div class="text-right">
+                  <p class="text-[10px] text-[#d8c3ad]/40">موعد التسليم</p>
+                  <p
+                    class="text-xs font-bold text-[#ffb4ab]/90"
+                    [class.animate-pulse]="remainingDays() === 'متأخر!'"
+                  >
+                    {{ remainingDays() }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- #endregion -->
+
+      <!-- #region Order Status Tracking -->
+      <section class="bg-[#111726] border border-white/5 rounded-2xl p-6 md:p-8 space-y-8">
+        <div
+          class="flex flex-col md:flex-row justify-between items-center gap-4 border-b border-white/5 pb-4"
+        >
+          <h3 class="text-xl font-bold text-white">متابعة حالة الطلب</h3>
+          <div class="flex items-center gap-3">
+            <button
+              (click)="updateStatus('InProgress')"
+              class="bg-transparent border border-white/10 text-[#d8c3ad] hover:bg-white/5 px-5 py-2 rounded-full text-xs font-medium transition-all"
+            >
+              تحديث للحالة
+            </button>
+            <button
+              (click)="openEditDialog()"
+              class="bg-transparent border border-white/10 text-[#d8c3ad] hover:bg-white/5 px-5 py-2 rounded-full text-xs font-medium transition-all"
+            >
+              تعديل الطلب
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 justify-items-center items-center py-4">
+          @for (item of handleStatus(); track $index) {
+            <div class="flex flex-col items-center gap-3">
+              <div
+                class="w-14 h-14 rounded-full border flex items-center justify-center"
+                [ngClass]="{
+                  ' bg-[#f59e0b] text-black border-[#f59e0b] shadow-[0_0_25px_rgba(245,158,11,0.45)]':
+                    item.active,
+                  'bg-[#111726] text-[#ffc174]/50 border-white/10': !item.active,
+                }"
+              >
+                <i
+                  class="text-lg"
+                  [ngClass]="{
+                    'animate-spin duration-300': item.active && item.name == 'InProgress',
+                  }"
+                  [classList]="item.icon"
+                ></i>
+              </div>
+              <span
+                class="text-sm font-bold text-[#d8c3ad]"
+                [ngClass]="{ 'text-[#f59e0b]': item.active }"
+                >{{ item.name }}</span
+              >
+            </div>
+          }
+        </div>
+      </section>
+      <!-- #endregion -->
+
+      <!-- #region Order Details Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- التصاميم -->
+        <div class="bg-[#111726] border border-white/5 rounded-2xl p-5 flex flex-col shadow-lg">
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-9 h-9 rounded-lg bg-[#ffc174]/10 flex items-center justify-center text-[#ffc174]"
+            >
+              <i class="pi pi-palette text-sm"></i>
+            </div>
+            <h4 class="text-base font-bold text-white">تفاصيل التصميم</h4>
+          </div>
+
+          <div class="lg:col-span-4 bg-[var(--atelier-card)] rounded-2xl">
+            <div
+              class="flex items-center justify-between mb-4 border-b border-white/5 pb-2 text-right"
+            >
+              <span class="text-sm font-bold">التصاميم المختارة</span>
+              <i class="pi pi-tags text-[var(--atelier-gold)]"></i>
+            </div>
+            <div class="flex flex-col gap-3 max-h-[320px] overflow-y-auto pr-1">
+              @for (design of order()!.designs; track design.attributeName) {
+                <div
+                  class="flex items-center justify-between p-2.5 bg-black/20 rounded-xl border border-white/5 hover:border-white/10 transition"
+                >
+                  <div
+                    class="w-14 h-14 rounded-lg overflow-hidden bg-white/5 border border-white/10 flex-shrink-0"
+                  >
+                    <img
+                      [src]="design.imageUrl"
+                      [alt]="design.attributeName"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="text-right flex-1 pr-4">
+                    <p class="text-[10px] text-[var(--atelier-slate-muted)]">اسم الخاصية</p>
+                    <p class="text-xs font-bold text-white mb-1">{{ design.attributeName }}</p>
+                    <p class="text-[10px] text-[var(--atelier-slate-muted)]">القيمة المختارة</p>
+                    <p class="text-xs font-bold text-[var(--atelier-gold)]">
+                      {{ design.optionValue }}
+                    </p>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- المقاسات -->
+        <div class="bg-[#111726] border border-white/5 rounded-2xl p-5 flex flex-col shadow-lg">
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-9 h-9 rounded-lg bg-[#ffc174]/10 flex items-center justify-center text-[#ffc174]"
+            >
+              <i class="pi pi-pencil text-sm"></i>
+            </div>
+            <h4 class="text-base font-bold text-white">جدول المقاسات</h4>
+          </div>
+
+          <div class="lg:col-span-3 bg-[var(--atelier-card)] rounded-2xl">
+            <div class="flex items-center justify-between mb-4 border-b border-white/5 pb-2">
+              <span class="text-sm font-bold">المقاسات</span>
+              <i class="pi pi-pencil text-[var(--atelier-gold)]"></i>
+            </div>
+            <div
+              class="w-full border border-white/5 rounded-xl overflow-hidden text-center text-xs"
+            >
+              <div
+                class="grid grid-cols-2 bg-black/40 border-b border-white/5 py-2 font-bold text-[var(--atelier-slate-muted)]"
+              >
+                <div class="border-l border-white/5">اسم القياس</div>
+                <div>القيمة</div>
+              </div>
+              <div class="max-h-[320px] overflow-y-auto">
+                @for (meas of order()!.measurements; track meas.measurementName) {
+                  <div
+                    class="grid grid-cols-2 border-b border-white/5 last:border-none py-3 hover:bg-white/[0.02] transition"
+                  >
+                    <div class="border-l border-white/5 font-medium text-white">
+                      {{ meas.measurementName }}
+                    </div>
+                    <div class="font-mono text-[var(--atelier-gold)] text-sm font-bold">
+                      {{ meas.value }}
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- المكونات والمواد -->
+        <div class="bg-[#111726] border border-white/5 rounded-2xl p-5 flex flex-col shadow-lg">
+          <div class="flex items-center gap-3 mb-6">
+            <div
+              class="w-9 h-9 rounded-lg bg-[#ffc174]/10 flex items-center justify-center text-[#ffc174]"
+            >
+              <i class="pi pi-box text-sm"></i>
+            </div>
+            <h4 class="text-base font-bold text-white">المكونات والمواد</h4>
+          </div>
+
+          <div class="lg:col-span-5 bg-[var(--atelier-card)] rounded-2xl">
+            <div
+              class="flex items-center justify-between mb-4 border-b border-white/5 pb-2 text-right"
+            >
+              <span class="text-sm font-bold">المكونات المستخدمة</span>
+              <i class="pi pi-box text-[var(--atelier-gold)]"></i>
+            </div>
+            <div
+              class="w-full border border-white/5 rounded-xl overflow-hidden text-center text-xs"
+            >
+              <div
+                class="grid grid-cols-4 bg-black/40 border-b border-white/5 py-2 font-bold text-[var(--atelier-slate-muted)]"
+              >
+                <div>الإجمالي</div>
+                <div>الكمية</div>
+                <div>سعر الوحدة</div>
+                <div class="text-right pr-4">المكون</div>
+              </div>
+              <div class="max-h-[320px] overflow-y-auto">
+                @for (comp of order()!.components; track comp.componentName) {
+                  <div
+                    class="grid grid-cols-4 border-b border-white/5 last:border-none py-3 items-center hover:bg-white/[0.02] transition"
+                  >
+                    <div class="font-bold text-emerald-400">{{ comp.lineTotal }} EGP</div>
+                    <div class="font-mono text-white">{{ comp.quantity }}</div>
+                    <div class="text-[var(--atelier-slate-muted)]">{{ comp.unitPrice }} EGP</div>
+                    <div class="flex items-center gap-2 justify-end pr-2 text-right p-1">
+                      <span class="font-bold text-xs text-white">{{ comp.componentName }}</span>
+                      <div
+                        class="w-8 h-8 rounded-lg overflow-hidden bg-white/5 border border-white/10 flex-shrink-0"
+                      >
+                        <img
+                          [src]="comp.imageUrl"
+                          [alt]="comp.componentName"
+                          class="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- #endregion -->
+
+      <!-- #region Financial Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div
+          class="bg-[#111726] border border-white/5 p-6 rounded-2xl hover:border-[#f59e0b]/20 relative overflow-hidden group"
+        >
+          <div
+            class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 group-hover:scale-150 transition-opacity"
+          >
+            <span class="material-symbols-outlined text-8xl pi pi-dollar"></span>
+          </div>
+          <p class="text-[10px] text-[#d8c3ad]/50 uppercase tracking-widest mb-1">
+            إجمالي الفاتورة
+          </p>
+          <h5 class="text-2xl font-black text-white font-mono">
+            {{ order()!.totalPrice }} <span class="text-xs font-normal opacity-40">ر.س</span>
+          </h5>
+        </div>
+
+        <div
+          class="bg-[#111726] border border-white/5 p-6 rounded-2xl transition-all hover:border-[#f59e0b]/20 relative overflow-hidden group"
+        >
+          <div
+            class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 group-hover:scale-150 transition-opacity"
+          >
+            <span class="material-symbols-outlined text-8xl pi pi-caret-down"></span>
+          </div>
+          <p class="text-[10px] text-[#d8c3ad]/50 uppercase tracking-widest mb-1">قيمة الخصم</p>
+          <h5 class="text-2xl font-black text-rose-400 font-mono">
+            {{ order()!.discount }} <span class="text-xs font-normal opacity-40">ر.س</span>
+          </h5>
+        </div>
+
+        <div
+          class="bg-[#111726] border border-white/5 p-6 rounded-2xl transition-all hover:border-[#f59e0b]/20 relative overflow-hidden group"
+        >
+          <div
+            class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 group-hover:scale-150 transition-opacity"
+          >
+            <span class="material-symbols-outlined text-8xl pi pi-check-circle"></span>
+          </div>
+          <p class="text-[10px] text-[#d8c3ad]/50 uppercase tracking-widest mb-1">المبلغ المدفوع</p>
+          <h5 class="text-2xl font-black text-white font-mono">
+            {{ order()!.totalPrice - order()!.remaining }}
+            <span class="text-xs font-normal opacity-40">ر.س</span>
+          </h5>
+        </div>
+
+        <div
+          class="bg-[#f59e0b]/5 border border-[#f59e0b]/30 p-6 rounded-2xl shadow-[0_0_20px_rgba(245,158,11,0.08)] relative overflow-hidden group"
+        >
+          <div
+            class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 group-hover:scale-150 transition-opacity"
+          >
+            <span class="material-symbols-outlined text-8xl pi pi-credit-card"></span>
+          </div>
+          <p class="text-[10px] text-[#f59e0b] font-bold uppercase tracking-widest mb-1">
+            المبلغ المتبقي
+          </p>
+          <h5 class="text-2xl font-black text-[#f59e0b] font-mono">
+            {{ order()!.remaining }} <span class="text-xs font-normal opacity-40">ر.س</span>
+          </h5>
+        </div>
+      </section>
+      <!-- #endregion -->
+
+      <!-- #region Order Edit History (Modern Accordion Style) -->
+      <section
+        class="bg-[#111726] border border-white/5 rounded-2xl p-5 md:p-7 space-y-6 shadow-2xl"
+      >
+        <!-- العنوان الرئيسي مع اللون الذهبي المعتمد -->
+        <h3
+          class="text-xl font-bold text-[#f59e0b] flex items-center gap-2.5 mb-4 font-cairo tracking-wide"
+        >
+          <i class="pi pi-history text-xl"></i>
+          <span>سجل التعديلات</span>
+        </h3>
+
+        @if (loadingHistory()) {
+          <div class="flex justify-center py-10">
+            <p-progressSpinner styleClass="w-8 h-8" strokeWidth="3"></p-progressSpinner>
+          </div>
+        } @else if (groupedHistory().length === 0) {
+          <div class="text-center py-10 text-[#94a3b8] space-y-3 font-cairo max-w-sm mx-auto">
+            <div
+              class="w-12 h-12 rounded-full bg-[#f59e0b]/5 flex items-center justify-center mx-auto border border-[#f59e0b]/10"
+            >
+              <i class="pi pi-info-circle text-xl text-[#f59e0b]/60"></i>
+            </div>
+            <p class="text-sm font-medium">لا توجد تعديلات مسجلة على هذا الطلب حالياً.</p>
+          </div>
+        } @else {
+          <p-accordion class="atelier-modern-accordion !bg-red-600">
+            @for (group of groupedHistory(); track $index) {
+              <p-accordion-panel
+                [value]="$index.toString()"
+                class="border-b border-white/[0.04] last:border-0 block mb-2"
+              >
+                <p-accordion-header>
+                  <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between w-full pl-4 text-sm font-cairo gap-3 py-1"
+                  >
+                    <!-- معلومات المستخدم المدخل للتعديل -->
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="w-8 h-8 rounded-lg bg-[#f59e0b]/10 flex items-center justify-center border border-[#f59e0b]/20"
+                      >
+                        <i class="pi pi-user text-[#f59e0b] text-sm"></i>
+                      </div>
+                      <span class="text-[#f1f5f9] font-semibold text-sm tracking-wide">
+                        {{ group.editedByUserName }}
+                      </span>
+                    </div>
+
+                    <!-- التاريخ والعداد -->
+                    <div class="flex items-center gap-2.5 text-xs font-mono self-end sm:self-auto">
+                      <div
+                        class="flex items-center gap-2 text-[#94a3b8] bg-[#0b0f19] px-3 py-1.5 rounded-lg border border-white/5"
+                      >
+                        <i class="pi pi-calendar text-[12px] text-[#fcd34d]"></i>
+                        <span class="font-cairo text-[11px]">{{
+                          group.date | date: 'dd MMMM yyyy'
+                        }}</span>
+                      </div>
+                      <span
+                        class="bg-[#f59e0b]/10 text-[#fcd34d] px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-[#f59e0b]/20 font-cairo"
+                      >
+                        {{ group.details.length }} تعديلات
+                      </span>
+                    </div>
+                  </div>
+                </p-accordion-header>
+
+                <p-accordion-content>
+                  <div class="space-y-3 pt-3 pb-1">
+                    @for (detail of group.details; track detail.id) {
+                      <div
+                        class="grid grid-cols-1 md:grid-cols-3 gap-4 font-cairo text-right items-stretch p-4 bg-[#0b0f19] rounded-xl border border-white/[0.03] hover:border-[#f59e0b]/20 hover:bg-[#0b0f19]/80 transition-all duration-300 group"
+                      >
+                        <!-- الحقل المعدل -->
+                        <div class="flex flex-col justify-center space-y-1 py-1">
+                          <span
+                            class="text-[10px] uppercase tracking-wider text-[#94a3b8] font-semibold"
+                          >
+                            الحقل المعدل
+                          </span>
+                          <p
+                            class="text-sm font-bold text-[#f1f5f9] flex items-center gap-2 mt-0.5"
+                          >
+                            <span
+                              class="w-2 h-2 rounded-full bg-[#f59e0b] group-hover:scale-125 transition-transform duration-300"
+                            ></span>
+                            {{ detail.fieldName }}
+                          </p>
+                          <span
+                            class="text-[10px] text-[#94a3b8]/60 font-mono flex items-center gap-1 pt-1"
+                          >
+                            <i class="pi pi-clock text-[10px]"></i>
+                            {{ detail.changedAt | date: 'hh:mm a' }}
+                          </span>
+                        </div>
+
+                        <!-- القيمة القديمة -->
+                        <div
+                          class="flex flex-col justify-between bg-rose-500/[0.02] p-3 rounded-lg border border-rose-500/[0.08]"
+                        >
+                          <span class="text-[10px] font-semibold text-rose-400/70 mb-1.5">
+                            القيمة القديمة
+                          </span>
+                          <p
+                            class="text-xs font-mono text-rose-300/90 break-all leading-relaxed bg-[#111726]/60 p-2.5 rounded-md border border-white/[0.02] min-h-[36px] flex items-center"
+                          >
+                            {{ detail.oldValue || '—' }}
+                          </p>
+                        </div>
+
+                        <!-- القيمة الجديدة -->
+                        <div
+                          class="flex flex-col justify-between bg-emerald-500/[0.02] p-3 rounded-lg border border-emerald-500/[0.08]"
+                        >
+                          <span class="text-[10px] font-semibold text-emerald-400/70 mb-1.5">
+                            القيمة الجديدة
+                          </span>
+                          <p
+                            class="text-xs font-mono font-bold text-emerald-400 break-all leading-relaxed bg-[#111726]/60 p-2.5 rounded-md border border-white/[0.02] min-h-[36px] flex items-center"
+                          >
+                            {{ detail.newValue || '—' }}
+                          </p>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </p-accordion-content>
+              </p-accordion-panel>
+            }
+          </p-accordion>
+        }
+      </section>
+      <!-- #endregion -->
+      <!-- #region Footer Actions -->
+      <footer
+        class="flex flex-col sm:flex-row items-center justify-center gap-4 py-6 border-t border-white/5"
+      >
+        <button
+          (click)="updateStatus('Finished')"
+          class="w-full sm:w-auto bg-[#f59e0b] hover:bg-[#ffb95f] text-black px-10 py-3 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(245,158,11,0.2)]"
+        >
+          <i class="pi pi-check-circle"></i> إتمام الطلب وتسليمه
+        </button>
+
+        <button
+          (click)="updateStatus('Cancelled')"
+          class="w-full sm:w-auto bg-transparent text-rose-500 border-2 border-rose-500/20 hover:border-rose-500 hover:bg-rose-500/5 px-8 py-3 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-2"
+        >
+          <i class="pi pi-times-circle"></i> إلغاء الطلب بالكامل
+        </button>
+
+        <button
+          class="w-full sm:w-auto text-[#d8c3ad]/70 hover:text-[#ffc174] px-4 py-3 text-xs font-medium transition-all text-center"
+        >
+          تحميل الفاتورة (PDF)
+        </button>
+      </footer>
+      <!-- #endregion -->
+    </div>
+  </div>
+}

@@ -1,0 +1,45 @@
+    <div class="p-4" dir="rtl">
+      <div class="flex justify-content-between align-items-center mb-3">
+        <h1 class="text-2xl font-bold">إدارة المنتجات</h1>
+        <button pButton icon="pi pi-plus" label="إضافة منتج" [routerLink]="['/products/create']"></button>
+      </div>
+
+      <p-table
+        [value]="store.data()"
+        [paginator]="true"
+        [rows]="10"
+        [loading]="store.loading()"
+        styleClass="p-datatable-striped"
+        responsiveLayout="scroll"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>#</th>
+            <th>الصورة</th>
+            <th>اسم المنتج</th>
+            <th>الوصف</th>
+            <th class="text-center">إجراءات</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-item let-i="rowIndex">
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>
+              @if (item.imageUrl) {
+                <img [src]="'/uploads/products/' + item.imageUrl" class="w-10 h-10 object-cover rounded" />
+              }
+            </td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.description || '-' }}</td>
+            <td class="text-center">
+              <button pButton icon="pi pi-pencil" class="p-button-rounded p-button-text p-button-sm"
+                [routerLink]="['/inventory/products/edit', item.id]"></button>
+              <button pButton icon="pi pi-trash" class="p-button-rounded p-button-text p-button-danger p-button-sm"
+                (click)="confirmDelete(item.id)"></button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <p-confirmDialog [style]="{ minWidth: '400px' }"></p-confirmDialog>
+      <p-toast position="bottom-left"></p-toast>
+    </div>

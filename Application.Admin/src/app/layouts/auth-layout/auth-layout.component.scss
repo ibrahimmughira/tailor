@@ -1,0 +1,212 @@
+// لوحة الألوان الداكنة الفخمة (The Midnight Atelier Palette)
+$bg-dark-midnight: #090d16;  // كحلي حبري عميق جداً للخلفية
+$bg-dark-slate: #0f172a;     // كحلي أردوازي ناعم
+$card-bg-dark: rgba(15, 23, 42, 0.72); // بطاقة داكنة زجاجية ممتازة للتباين
+$gold-tailor: #d97706;       // ذهبي نحاسي للمسات والشعار
+$text-silver: #f1f5f9;       // أوف وايت ناصع مريح جداً للقراءة
+$text-muted-slate: #94a3b8;  // رمادي هادئ للنصوص الثانوية
+
+.auth-layout {
+  height: 100vh;
+  width: 100vw;
+  background: radial-gradient(circle at center, $bg-dark-slate 0%, $bg-dark-midnight 100%);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Cairo', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+
+  // نمط نسيج خفيف جداً يظهر فوق الخلفية يحاكي ملمس التيل أو القطن الفاخر
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h1v30H0zm0 0h30v1H0z' fill='%23fff' fill-opacity='.5'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+}
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  height: 92vh;
+  z-index: 10;
+}
+
+// قسم الهيدر (الشعار المنسوخ الفخم + العناوين)
+.logo-section {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  opacity: 0;
+  animation: clothFadeDown 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s forwards;
+
+  .logo-wrapper {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+
+    .tailor-svg {
+      width: 90px;
+      height: 90px;
+      filter: drop-shadow(0 4px 20px rgba(217, 119, 6, 0.25));
+      animation: luxuryNeedlePulse 4s ease-in-out infinite;
+    }
+  }
+}
+
+.app-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: $text-silver;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.app-subtitle {
+  font-size: 0.85rem;
+  color: $text-muted-slate;
+  font-weight: 500;
+}
+
+// البطاقة الزجاجية المعتمة الفخمة
+.glass-card {
+  background: $card-bg-dark;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 1.75rem;
+  border: 1px solid rgba(217, 119, 6, 0.12);
+  box-shadow:
+    0 30px 60px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  padding: 2.5rem 2.25rem;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  animation: clothFadeUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+}
+
+// الفوتر
+.footer-section {
+  width: 100%;
+  text-align: center;
+  margin-top: 0.5rem;
+  opacity: 0;
+  animation: fadeInPure 1s ease-out 0.8s forwards;
+}
+
+.footer-text {
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+// ==========================================================================
+// تأثير طيات الحرير اللطيف والمناسب للمشروع (Soft Fabric Folds Effect)
+// ==========================================================================
+.bg-fabric-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  .silk-fold {
+    position: absolute;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    filter: blur(160px); /* تنعيم مطلق يحاكي لمعة انثناءات الأقمشة الفاخرة */
+    opacity: 0.07; /* منخفضة جداً ومريحة للغاية للعين */
+    transition: all 0.5s ease;
+  }
+
+  // طية قماش علوية متوهجة باللون الكحلي النيلي الناعم
+  .fold-1 {
+    width: 600px;
+    height: 400px;
+    top: -10%;
+    right: -10%;
+    background: #4f46e5;
+    animation: fabricSway 15s ease-in-out infinite alternate;
+  }
+
+  // طية قماش منسدلة باللون النحاسي/الذهبي الهادئ جداً
+  .fold-2 {
+    width: 500px;
+    height: 500px;
+    bottom: -15%;
+    left: -10%;
+    background: #b45309;
+    animation: fabricSway 20s ease-in-out infinite alternate-reverse;
+  }
+
+  // طية وسطية ناعمة لتوفير اندماج لوني في بيئة العمل المظلمة
+  .fold-3 {
+    width: 300px;
+    height: 300px;
+    top: 30%;
+    left: 20%;
+    background: #312e81;
+    opacity: 0.04;
+  }
+}
+
+/* ==========================================================================
+   قواميس الأنيميشن (ناعمة، انسيابية، وموزونة بالملي ثانية)
+   ========================================================================= */
+
+// 1. حركة تموج القماش اللطيفة (تموج مريح وبطيء جداً)
+@keyframes fabricSway {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  }
+  50% {
+    transform: translate(20px, -30px) rotate(5deg) scale(1.05);
+    border-radius: 60% 40% 30% 70% / 50% 60% 40% 60%;
+  }
+  100% {
+    transform: translate(-10px, 15px) rotate(-3deg) scale(0.98);
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+  }
+}
+
+// 2. حركة تنفس فاخرة ومرتدة للشعار المنسوخ (تفاعل ماكينة الإبرة)
+@keyframes luxuryNeedlePulse {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-3px) rotate(0.5deg) scale(1.015); }
+}
+
+// 3. صعود البطاقة المرن المريح
+@keyframes clothFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// 4. هبوط العنوان المرن
+@keyframes clothFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 5. ظهور الفوتر
+@keyframes fadeInPure {
+  from { opacity: 0; }
+  to { opacity: 0.65; }
+}

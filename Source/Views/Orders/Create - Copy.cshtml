@@ -1,0 +1,524 @@
+@model OrderViewModel
+@{
+    ViewBag.Title = "Orders";
+}
+
+
+
+
+
+ <style>
+    /* تنسيق إضافي للكروت والستيب الداخلي */
+    .step-card {
+        transition: all 0.3s ease;
+    }
+
+    .component-card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .component-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    /* إخفاء العناصر */
+    .hidden-step {
+        display: none;
+    }
+
+    .active-step {
+        display: block;
+    }
+    /* تخصيص الـ stepper الرئيسي */
+    .step-indicator {
+        transition: background-color 0.3s, border-color 0.3s;
+    }
+    /* ضبط المودالات لتظهر في منتصف الشاشة */
+    #ordersModal, #orderDetailsModal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(0, 0, 0, 0.5);
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0.2s, opacity 0.2s;
+    }
+
+        #ordersModal:not(.hidden), #orderDetailsModal:not(.hidden) {
+            visibility: visible;
+            opacity: 1;
+        }
+
+    /* إخفاء الخلفية المظللة القديمة إذا كانت موجودة */
+    #modalOverlay, #detailsModalOverlay {
+        display: none;
+    }
+
+    /* تنسيق محتوى المودال */
+    #ordersModal .bg-white, #orderDetailsModal .bg-white {
+        max-width: 90vw;
+        max-height: 90vh;
+        overflow-y: auto;
+        margin: 0 auto;
+    }
+</style>
+@await Html.PartialAsync("Components/NewStepper/_OrdersArchiveModal")
+
+<div class="max-w-5xl mx-auto py-8 px-4">
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-700 to-purple-700 px-6 py-5 text-center">
+            <h1 class="text-2xl font-bold text-white">طلب تصميم منتج - الخياطة الذكية</h1>
+        </div>
+
+        <!-- مؤشرات الخطوات الرئيسية -->
+        @await Html.PartialAsync("Components/NewStepper/_MainStepperIndicators")
+
+        <div class="p-6 md:p-8">
+            <!-- محتوى الخطوات الخمس -->
+            @* <form method="post" asp-action="Create" id="stepperForm"> *@
+
+<form method="post" asp-controller="Orders" asp-action="Create" id="stepperForm">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div id="step1Content" class="main-step-content">@await Html.PartialAsync("Components/NewStepper/_Step1Customer", Model)</div>
+    <div id="step2Content" class="main-step-content hidden-step">@await Html.PartialAsync("Components/NewStepper/_Step2Measurements", Model.Sizes)</div>
+    <div id="step3Content" class="main-step-content hidden-step">@await Html.PartialAsync("Components/NewStepper/_Step3Components")</div>
+    <div id="step4Content" class="main-step-content hidden-step">@await Html.PartialAsync("Components/NewStepper/_Step4Pricing", Model)</div>
+    <div id="step5Content" class="main-step-content hidden-step">@await Html.PartialAsync("Components/NewStepper/_Step5Preview")</div>
+</form>
+
+<!-- أزرار التنقل الرئيسية -->
+@await Html.PartialAsync("Components/NewStepper/_MainNavigation")
+</div>
+</div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/Stepper.js" async asp-append-version="true"></script>
+    <script src="~/js/orders-archive.js" asp-append-version="true"></script>
+
+}
+
+@* @section Css {
+    <style>
+        .tab {
+            display: none;
+        }
+
+            .tab.active {
+                display: block;
+            }
+
+        .step {
+            display: none;
+        }
+
+            .step.active {
+                display: block;
+            }
+
+        .fade {
+            animation: fadeIn 0.5s;
+        }
+
+        @@keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+}
+
+
+<div class="container mx-auto flex flex-col items-center justify-center rounded">
+    <form method="post" asp-action="create" id="stepperForm" class="flex flex-col rounded bg-white p-3 shadow-md dark:bg-gray-800">
+        <div asp-validation-summary="ModelOnly"></div>
+        <!-- Tabs -->
+        <div class="mb-4 flex items-center justify-center">
+            <button type="button" class="tab-button mr-2 rounded bg-blue-500 px-4 py-2 text-white" data-tab="tab1">بيانات العميل</button>
+            <button type="button" class="tab-button mr-2 rounded bg-gray-300 px-4 py-2" data-tab="tab2">المقاسات</button>
+            <button type="button" class="tab-button mr-2 rounded bg-gray-300 px-4 py-2" data-tab="tab3">التصميم</button>
+            <button type="button" class="tab-button mr-2 rounded bg-gray-300 px-4 py-2" data-tab="tab4">الدفع والانهاء</button>
+        </div>
+
+        <!-- Tab 1 -->
+        @Html.Partial("Components/Stepper/_CustomerInfo", Model)
+
+        <!-- Tab 2 -->
+        @Html.Partial("Components/Stepper/_Sizes", Model.Sizes)
+
+        <!-- Tab 3 -->
+        <partial name="Components/Stepper/_design" />
+
+        <!-- Tab 4 -->
+        <div class="tab fade" id="tab4">
+            <h2 class="mb-4 text-lg font-bold">معلومات السعر</h2>
+            <div class="mb-4">
+                <label asp-for="TotalPrice" class="mb-2 block">السعر الأساسي:</label>
+                <input asp-for="TotalPrice" class="w-full border border-gray-300 p-2" required>
+                <span asp-validation-for="TotalPrice" class="p-2 text-red-600"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="ADeposit" class="mb-2 block">الخصم:</label>
+                <input asp-for="ADeposit" class="w-full border border-gray-300 p-2" required>
+                <span asp-validation-for="ADeposit" class="p-2 text-red-600"></span>
+            </div>
+            <div class="mb-4">
+                <label asp-for="DeliveryAfter" class="mb-2 block"></label>
+                <input asp-for="DeliveryAfter" type="date" class="form-input block w-full rounded-lg border border-gray-300 bg-gray-50 text-sm text-gray-900 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="12/23" required />
+                <span asp-validation-for="DeliveryAfter" class="p-2 text-red-600"></span>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="mx-auto mt-4 flex flex-wrap items-center justify-between self-end">
+            <button type="button" class="prev-button mx-2 hidden rounded bg-gray-300 px-4 py-2">السابق</button>
+            <button type="button" class="next-button mx-2 rounded bg-blue-500 px-4 py-2 text-white disabled:bg-gray-500">التالي</button>
+        </div>
+        <div aria-haspopup="dialog" aria-expanded="false" aria-controls="ModelArchive" id="Open-ModelArchive" data-hs-overlay="#ModelArchive" class="bg-rose-600/50 top-0 m-3 hidden h-12 w-12 cursor-pointer items-center justify-center rounded-full text-center text-red-100 drop-shadow-lg transition-all duration-300 hover:bg-rose-600/100 active:scale-50">
+            <i class="fa-solid fa-folder-tree"></i>
+        </div>
+
+        <!-- Final message -->
+        <div id="finalMessage" class="mt-4 hidden text-center">
+            <h2 class="text-xl font-bold">تم الانتهاء من جميع الخطوات!</h2>
+            <button type="submit" id="submitForm" class="mt-4 w-11/12 rounded bg-green-500 px-4 py-2 text-white">إرسال</button>
+        </div>
+    </form>
+</div>
+
+
+
+<div id="ModelArchive" class="hs-overlay z-[80] pointer-events-none fixed start-0 top-0 hidden size-full overflow-y-auto overflow-x-hidden" role="dialog" tabindex="-1" aria-labelledby="ModelArchive-label">
+    <div class="opacity-0 m-3 mt-0 transition-all ease-out sm:max-w-lg sm:w-full sm:mx-auto hs-overlay-open:mt-7 hs-overlay-open:opacity-100 hs-overlay-open:duration-500">
+        <div class="pointer-events-auto relative flex flex-col rounded-xl bg-white shadow-lg dark:bg-neutral-800">
+            <div class="relative min-h-32 overflow-hidden rounded-t-xl bg-gray-900 text-center">
+                <!-- Close Button -->
+                <div class="absolute end-2 top-2">
+                    <button type="button" class="text-white/70 flex size-7 items-center justify-center rounded-full border border-transparent text-sm font-semibold hover:bg-white/10 focus:outline-none focus:bg-white/10 disabled:opacity-50 disabled:pointer-events-none" aria-label="Close" data-hs-overlay="#ModelArchive">
+                        <span class="sr-only">Close</span>
+                        <svg class="shrink-0 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                    </button>
+                </div>
+                <!-- End Close Button -->
+                <!-- SVG Background Element -->
+                <figure class="absolute inset-x-0 bottom-0">
+                    <svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 1920 100.1">
+                        <path fill="currentColor" class="fill-white dark:fill-neutral-800" d="M0,0c0,0,934.4,93.4,1920,0v100.1H0L0,0z"></path>
+                    </svg>
+                </figure>
+                <!-- End SVG Background Element -->
+            </div>
+
+            <div class="z-10 relative -mt-12">
+                <!-- Icon -->
+                <span class="mx-auto flex size-[62px] items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-sm dark:bg-neutral-800 dark:border-neutral-700 dark:text-neutral-400">
+                    <svg class="size-6" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M1.92.506a.5.5 0 0 1 .434.14L3 1.293l.646-.647a.5.5 0 0 1 .708 0L5 1.293l.646-.647a.5.5 0 0 1 .708 0L7 1.293l.646-.647a.5.5 0 0 1 .708 0L9 1.293l.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .801.13l.5 1A.5.5 0 0 1 15 2v12a.5.5 0 0 1-.053.224l-.5 1a.5.5 0 0 1-.8.13L13 14.707l-.646.647a.5.5 0 0 1-.708 0L11 14.707l-.646.647a.5.5 0 0 1-.708 0L9 14.707l-.646.647a.5.5 0 0 1-.708 0L7 14.707l-.646.647a.5.5 0 0 1-.708 0L5 14.707l-.646.647a.5.5 0 0 1-.708 0L3 14.707l-.646.647a.5.5 0 0 1-.801-.13l-.5-1A.5.5 0 0 1 1 14V2a.5.5 0 0 1 .053-.224l.5-1a.5.5 0 0 1 .367-.27zm.217 1.338L2 2.118v11.764l.137.274.51-.51a.5.5 0 0 1 .707 0l.646.647.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.509.509.137-.274V2.118l-.137-.274-.51.51a.5.5 0 0 1-.707 0L12 1.707l-.646.647a.5.5 0 0 1-.708 0L10 1.707l-.646.647a.5.5 0 0 1-.708 0L8 1.707l-.646.647a.5.5 0 0 1-.708 0L6 1.707l-.646.647a.5.5 0 0 1-.708 0L4 1.707l-.646.647a.5.5 0 0 1-.708 0l-.509-.51z" />
+                        <path d="M3 4.5a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5zm8-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5z" />
+                    </svg>
+                </span>
+                <!-- End Icon -->
+            </div>
+
+            <!-- Body -->
+            <div class="overflow-y-auto p-4 sm:p-7">
+                <div class="text-center">
+                    <h3 id=" ModelArchive-label" class="Title-customer-Phone text-lg font-semibold text-gray-800 dark:text-neutral-200">
+                        Invoice from Preline
+                    </h3>
+                    <p class="Title-customer-name text-sm text-gray-500 dark:text-neutral-500">
+                        Invoice #3682303
+                    </p>
+                </div>
+
+                <!-- Grid -->
+                <!-- End Grid -->
+
+                <div id="Timeline" class="mt-5 sm:mt-10">
+                    <!-- Timeline -->
+                    <!-- End Timeline -->
+                </div>
+
+                <!-- Button -->
+                <!-- End Buttons -->
+
+                <div class="mt-5 sm:mt-10">
+                    <p class="text-sm text-gray-500 dark:text-neutral-500">If you have any questions, please contact us at <a class="decoration-2 inline-flex items-center gap-x-1.5 font-medium text-blue-600 hover:underline focus:outline-none focus:underline dark:text-blue-500" href="#">example@site.com</a> or call at <a class="decoration-2 inline-flex items-center gap-x-1.5 font-medium text-blue-600 hover:underline focus:outline-none focus:underline dark:text-blue-500" href="tel:+1898345492">+1 898-34-5492</a></p>
+                </div>
+            </div>
+            <!-- End Body -->
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    <partial name="../_JQueryValidationScripts.cshtml" />
+
+    <script>
+        var input = document.getElementById("CustomerPhone");
+        var Timeline = document.getElementById("Timeline");
+        var Title_customer_Phone = document.querySelector(".Title-customer-Phone");
+        var Title_customer_name = document.querySelector(".Title-customer-name");
+        var OpenModelArchive = document.getElementById("Open-ModelArchive");
+
+        let timeout = null;
+
+       document.addEventListener('DOMContentLoaded', function () {
+            const nextButton = document.querySelector('.next-button');
+            const prevButton = document.querySelector('.prev-button');
+
+            // Function to check if all required fields are filled
+            function checkFields() {
+                const currentTab = document.querySelector('.tab.active');
+                const requiredFields = currentTab.querySelectorAll('[required]');
+                let allFilled = true;
+
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        allFilled = false;
+                    }
+                });
+
+                if (allFilled) {
+                    nextButton.disabled = false; // Enable the "Next" button
+                } else {
+                    nextButton.disabled = true; // Disable the "Next" button
+                }
+            }
+
+            // Check fields initially
+            checkFields();
+
+            // Add event listeners to inputs to check fields when the user types
+            const inputs = document.querySelectorAll('input[required]');
+            inputs.forEach(input => {
+                input.addEventListener('input', checkFields);
+            });
+
+            // Handle tab switching
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', function () {
+                    document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                    document.getElementById(button.dataset.tab).classList.add('active');
+                    checkFields(); // Recheck fields when switching tabs
+                });
+            });
+
+            // Enable/Disable previous button
+            prevButton.addEventListener('click', function () {
+                const activeTab = document.querySelector('.tab.active');
+                if (activeTab.previousElementSibling) {
+                    activeTab.classList.remove('active');
+                    activeTab.previousElementSibling.classList.add('active');
+                }
+                checkFields();
+            });
+
+            // Enable/Disable next button
+            nextButton.addEventListener('click', function () {
+                const activeTab = document.querySelector('.tab.active');
+                if (activeTab.nextElementSibling) {
+                    activeTab.classList.remove('active');
+                    activeTab.nextElementSibling.classList.add('active');
+                }
+                checkFields();
+            });
+        });
+
+        Timeline.innerHTML = `<div class="inline-block size-6 animate-spin rounded-full border-[3px] border-current border-t-transparent text-red-600 dark:text-red-500" role="status" aria-label="loading">
+                                                          <span class="sr-only">Loading...</span>
+                                                        </div>
+                                                        `;
+        input.addEventListener("focusin", () => {
+            input.addEventListener("keypress", () => {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    fetch(`/api/OrdersArchive/${input.value}`, {
+                        method: "get",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                    })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.status == true && data.dataList != null) {
+                                OpenModelArchive.classList.replace("hidden","flex")
+                                data.dataList.forEach(value => {
+                                    Title_customer_Phone.textContent = value.customerPhone;
+                                    Title_customer_name.textContent = value.customerName;
+                                    Timeline.innerHTML = `
+                                                                        <div>
+                                        <!-- Heading -->
+                                        <div class="my-2 ps-2 first:mt-0">
+                                            <h3 class="text-xs font-medium uppercase text-gray-500 dark:text-neutral-400">
+                                                ${value.createAt}
+                                            </h3>
+                                        </div>
+                                        <!-- End Heading -->
+                                        <!-- Item -->
+                                        <div class="flex gap-x-3">
+                                            <!-- Icon -->
+                                            <div class="relative after:absolute after:top-7 after:bottom-0 after:start-3.5 after:w-px after:-translate-x-[-10px] after:bg-gray-200 last:after:hidden dark:after:bg-neutral-700">
+                                                        <div class="z-10 relative flex size-14 items-center justify-center">
+                                                            <img class="shrink-0 size-14 rounded-full" src="/images/design/GarmentDesign/${value.garmentDesign}" alt="Avatar">
+                                                </div>
+                                            </div>
+                                            <!-- End Icon -->
+                                            <!-- Right Content -->
+                                            <div class="grow pb-8 pt-0.5">
+                                                <h3 class="flex gap-x-1.5 font-semibold text-gray-800 dark:text-white">
+                                                    <svg class="shrink-0 mt-1 size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                                        <line x1="16" x2="8" y1="13" y2="13"></line>
+                                                        <line x1="16" x2="8" y1="17" y2="17"></line>
+                                                        <line x1="10" x2="8" y1="9" y2="9"></line>
+                                                    </svg>
+                                                    Created "Preline in React" task
+                                                </h3>
+                                                <p class="mt-1 text-sm text-gray-600 dark:text-neutral-400">
+                                                    Find more detailed insctructions here.
+                                                </p>
+                                                    <a  href="/Orders/create/${value.id}" class="-ms-1 mt-1 inline-flex items-center gap-x-2 rounded-lg border border-transparent p-1 text-xs text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:focus:bg-neutral-700">
+                                                    <img class="shrink-0 size-4 rounded-full" src="/images/design/GarmentDesign/${value.garmentDesign}" alt="Avatar">
+                                                    Review
+                                                </a>
+                                            </div>
+                                            <!-- End Right Content -->
+                                        </div>
+                                        <!-- End Item -->
+                                    </div>
+
+                                            `;
+                                    console.log(value);
+                                })
+                            }
+                        })
+                        .catch(error => console.error('Error:', error));
+                }, 1000);
+            });
+        });
+        $(document).ready(function () {
+            let currentTab = 1;
+            const totalTabs = 4;
+
+            // Show the correct tab and step
+            function showTab(tabIndex) {
+                $('.tab').removeClass('active fade');
+                $('#tab' + tabIndex).addClass('active fade');
+
+                // Reset steps
+                $('.step').removeClass('active');
+                $('#step' + tabIndex + '-1').addClass('active');
+
+                // Update tab buttons
+                updateTabButtons();
+            }
+
+            // Update tab button states
+            function updateTabButtons() {
+                $('.tab-button').removeClass('bg-blue-500 text-white').addClass('bg-gray-300');
+                $('.tab-button').eq(currentTab - 1).removeClass('bg-gray-300').addClass('bg-blue-500 text-white');
+
+                if (currentTab === 1) {
+                    $('.prev-button').addClass('hidden');
+                } else {
+                    $('.prev-button').removeClass('hidden');
+                }
+
+                if (currentTab === totalTabs) {
+                    $('.next-button').hide(); // Hide "next" button on last tab
+                } else {
+                    $('.next-button').show(); // Show "next" button on other tabs
+                }
+            }
+
+            // Hide final message and show form
+            function hideFinalMessage() {
+                $('#finalMessage').addClass('hidden'); // Hide final message
+                $('#stepperForm').show(); // Show the form
+            }
+
+            // Navigate to the next tab
+            $('.next-button').click(function () {
+                if (currentTab < totalTabs) {
+                    currentTab++;
+                    showTab(currentTab);
+                }
+
+                // Show final message when at last tab
+                if (currentTab == totalTabs) {
+                    $('#finalMessage').removeClass('hidden'); // Show final message
+                    // $('#stepperForm').hide(); Hide the form
+                }
+            });
+
+            // Navigate to the previous tab
+            $('.prev-button').click(function () {
+                if (currentTab > 1) {
+                    currentTab--;
+                    showTab(currentTab);
+                }
+
+                // If going back, hide the final message and show the next button
+                hideFinalMessage();
+                $('.next-button').show(); // Ensure "next" button is visible when going back
+            });
+
+            // Handle step navigation in tab 2 and tab 3
+            $('.next-step').click(function () {
+                const $step = $(this).parent();
+                const $nextStep = $step.next('.step');
+                if ($nextStep.length) {
+                    $step.removeClass('active');
+                    $nextStep.addClass('active');
+                } else {
+                    // If no more steps, show final message
+                    if (currentTab < totalTabs) {
+                        currentTab++;
+                        showTab(currentTab);
+                    } else {
+                        $('#finalMessage').removeClass('hidden');
+                        $('#stepperForm').hide();
+                    }
+                }
+            });
+
+            // Handle previous step navigation
+            $('.prev-step').click(function () {
+                const $step = $(this).parent();
+                const $prevStep = $step.prev('.step');
+                if ($prevStep.length) {
+                    $step.removeClass('active');
+                    $prevStep.addClass('active');
+                }
+
+                // If going back in steps, hide the final message
+                hideFinalMessage();
+            });
+
+            // Submit form
+            $('#submitForm').click(function () {
+                // $('#stepperForm').hide();
+                $('#finalMessage').removeClass('hidden');
+            });
+
+            // Initialize the first tab
+            showTab(currentTab);
+        });
+    </script>
+} *@

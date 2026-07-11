@@ -1,0 +1,105 @@
+<div class="p-4" dir="rtl">
+  <!-- الهيدر -->
+  <div class="flex justify-content-between align-items-center mb-3">
+    <h1 class="text-2xl font-bold">إدارة المكوّنات</h1>
+    <div class="flex gap-2">
+      <span class="p-input-icon-right">
+        <i class="pi pi-search"></i>
+        <input
+          #searchInput
+          pInputText
+          type="text"
+          [value]="searchTerm()"
+          (input)="onSearch(searchInput.value)"
+          placeholder="بحث..."
+          class="w-64"
+        />
+      </span>
+      <button
+        pButton
+        icon="pi pi-plus"
+        label="إضافة مكوّن"
+        [routerLink]="['create']"
+      ></button>
+    </div>
+  </div>
+
+  <!-- الجدول -->
+  <p-table
+    #dt
+    [value]="filteredComponents()"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[5, 10, 20, 50]"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="عرض {first} إلى {last} من {totalRecords} مكوّن"
+    [loading]="store.loading()"
+    styleClass="p-datatable-striped"
+    responsiveLayout="scroll"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 3rem">#</th>
+        <th>صورة</th>
+        <th pSortableColumn="name">اسم المكوّن <p-sortIcon field="name"></p-sortIcon></th>
+        <th>الفئة</th>
+        <th>الكمية</th>
+        <th>الوحدة</th>
+        <th>تاريخ الإنشاء</th>
+        <th class="text-center">إجراءات</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-item let-i="rowIndex">
+      <tr>
+        <td>{{ i + 1 }}</td>
+        <td>
+          @if (item.imageFileName) {
+            <img
+              [src]="getImageSrc(item.imageFileName)"
+              class="w-10 h-10 object-cover rounded border"
+            />
+          } @else {
+            <div
+              class="w-10 h-10 bg-gray-200 rounded flex items-center justify-center text-xs text-gray-500"
+            >
+              لا صورة
+            </div>
+          }
+        </td>
+        <td>{{ item.name }}</td>
+        <td>{{ getCategoryName(item.categoryId) }}</td>
+        <td>{{ item.stockQuantity }}</td>
+        <td>{{ item.unit || '-' }}</td>
+        <td>{{ item.createdAt | date: 'yyyy/MM/dd HH:mm' }}</td>
+        <td class="text-center">
+          <button
+            pButton
+            icon="pi pi-pencil"
+            class="p-button-rounded p-button-text p-button-sm"
+            [routerLink]="['/components', item.id]"
+            pTooltip="تعديل"
+            tooltipPosition="top"
+          ></button>
+          <button
+            pButton
+            icon="pi pi-trash"
+            class="p-button-rounded p-button-text p-button-danger p-button-sm"
+            (click)="confirmDelete(item.id)"
+            pTooltip="حذف"
+            tooltipPosition="top"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <!-- مؤشر التحميل -->
+  @if (store.loading()) {
+    <div class="flex justify-content-center mt-3">
+      <p-progressSpinner></p-progressSpinner>
+    </div>
+  }
+
+  <p-confirmDialog [style]="{ minWidth: '400px' }"></p-confirmDialog>
+  <p-toast position="bottom-left"></p-toast>
+</div>

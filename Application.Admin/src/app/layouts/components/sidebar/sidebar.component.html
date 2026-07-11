@@ -1,0 +1,60 @@
+<div
+  class="h-full flex flex-col transition-all duration-300  bg-atelier-card"
+  [class.w-72]="!collapsed()"
+  [class.w-20]="collapsed()"
+>
+  <!-- Header -->
+  <p-card styleClass="rounded-none border-0 shadow-none">
+    <div class="flex items-center gap-3 mb-4">
+      <div
+        class="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
+        style="background: var(--p-primary-color); color: var(--p-primary-contrast-color)"
+      >
+        ن
+      </div>
+
+      @if (!collapsed()) {
+        <div>
+          <h2 class="text-lg font-semibold">
+            {{ factoryName }}
+          </h2>
+
+          <small class="text-color-secondary"> لوحة تحكم المدير </small>
+        </div>
+      }
+    </div>
+
+    <p-divider></p-divider>
+
+    <div class="flex items-center gap-3" [class.justify-center]="collapsed()">
+      <p-avatar icon="pi pi-user" size="large"> </p-avatar>
+
+      @if (!collapsed()) {
+        <div class="flex-1 min-w-0">
+          <div class="font-medium truncate">
+            {{ managerName }}
+          </div>
+
+          <small class="text-color-secondary truncate block">
+            {{ managerRole }}
+          </small>
+        </div>
+      }
+    </div>
+  </p-card>
+
+  <!-- Menu -->
+
+  <div class="flex-1 overflow-auto mt-3">
+    <p-panelMenu [model]="items" styleClass="border-none"> </p-panelMenu>
+  </div>
+
+  <!-- Footer -->
+<button (click)="theme.toggle()" class="bg-atelier-gold">click</button>
+
+  @if (!collapsed()) {
+    <p-divider></p-divider>
+
+    <div class="text-center py-3 text-sm text-color-secondary">v1.0</div>
+  }
+</div>

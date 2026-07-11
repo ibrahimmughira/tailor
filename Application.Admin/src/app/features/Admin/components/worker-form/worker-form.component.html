@@ -1,0 +1,12 @@
+<form [formGroup]="Form()" (ngSubmit)="save()" class="flex flex-col gap-4 p-4">
+  <input type="text" pInputText formControlName="FullName"  placeholder="الاسم الكامل" required />
+  <input type="email" pInputText formControlName="Email"  placeholder="البريد الإلكتروني" [required]="!isEdit" [disabled]="isEdit()" />
+  <input type="text" pInputText formControlName="Phone"  placeholder="الهاتف" />
+  <p-select [options]="['Tailor','Cutter','Supervisor','Admin']" formControlName="Type" placeholder="النوع" styleClass="w-full" />
+  <input type="text" pInputText formControlName="JobTitle"  placeholder="المسمى الوظيفي" />
+  <input type="number" pInputText formControlName="Salary"  placeholder="الراتب" />
+  <div class="flex justify-end gap-2 mt-4">
+    <p-button label="إلغاء" severity="secondary" (onClick)="dialogService.ref?.close()" />
+    <p-button type="submit" label="حفظ" severity="primary" />
+  </div>
+</form>

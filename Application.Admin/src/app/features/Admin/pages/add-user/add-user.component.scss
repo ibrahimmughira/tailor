@@ -1,0 +1,276 @@
+/* ==========================================================================
+   لوحة الألوان الملكية المتزنة وعالية التباين (Premium Atelier Dark Palette)
+   ========================================================================== */
+$bright-white: #ffffff;
+$gold-sun: #f59e0b;        /* ذهبي ساطع وصافي للبروز المباشر */
+$gold-soft: #fcd34d;       /* ذهبي ناعم ودافئ للنصوص الفرعية */
+$slate-bright: #f1f5f9;    /* رمادي فاتح جداً متباين ومقروء بنسبة 100% */
+$slate-muted: #94a3b8;     /* رمادي هادئ للوصف الصغير */
+$bg-input-deep: #0b0f19;   /* خلفية معتمة كلياً عازلة للنصوص عن تموجات الخلفية */
+$bg-card-solid: #111726;   /* جسد صلب وقوي للبطاقات الداخلية يمنع الضبابية */
+$gold-tailor-border: #d97706;
+
+/* ==========================================================================
+   الهندسة الخارجية للمكون وضبط الأبعاد العرضية (Layout Aspect Ratio)
+   ========================================================================== */
+.admin-action-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem !important; /* مسافات عمودية متزنة تمنع التمدد الطولي المفرط */
+  direction: rtl;
+  width: 100%;
+  max-width: 520px !important; /* زيادة العرض الإجمالي للكارت لجعله وقوراً وعريضاً */
+  margin: 0 auto;
+  padding: 1rem 0.5rem;
+}
+
+/* ==========================================================================
+   إعادة هيكلة الهيدر ليكون في قمة الهرم البصري (The Luxury Headliner)
+   ========================================================================== */
+.form-header {
+  text-align: center;
+  position: relative;
+  display: block !important;
+  padding-bottom: 1rem !important;
+  margin-bottom: 0.25rem !important;
+
+  .form-title {
+    display: block !important;
+    font-size: 1.65rem !important; /* حجم متناسق مع العرض الفخم الجديد */
+    font-weight: 900 !important;   /* خط سميك وبارز لكسر أي تصفير من المكتبات */
+    font-family: 'Cairo', sans-serif !important;
+    line-height: 1.4 !important;
+    /* تأثير التدرج اللوني الساطع للعنوان */
+    background: linear-gradient(135deg, #ffffff 40%, $gold-soft 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .form-subtitle {
+    display: block !important;
+    font-size: 0.85rem !important;
+    color: $slate-bright !important; /* تحويله للرمادي المشرق ليكون مقروءاً بوضوح */
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    max-width: 400px;
+    margin: 0 auto !important;
+  }
+
+  /* خط التطريز السفلي المتوازن والمفصول بذكاء */
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 30%;
+    right: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba($gold-sun, 0.3), transparent);
+  }
+}
+
+/* ==========================================================================
+   نموذج الإدخال وحماية النصوص من البهتان والتعتيم (Anti-Blur Inputs)
+   ========================================================================== */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem !important; /* تقليل المسافة بين الحقول لإنهاء الاستطالة المزعجة للكارت */
+}
+
+.input-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem !important;
+  width: 100%;
+}
+
+.field-label {
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  color: $bright-white !important; /* بياض ناصع لعنوان الحقل يبرز وسط العتمة */
+  letter-spacing: 0.3px;
+}
+
+.custom-input-group {
+  display: flex;
+  align-items: center;
+  background: $bg-input-deep !important; /* لون حبري داكن صلب يمنع ذوبان النص في الخلفية */
+  border: 1px solid rgba(255, 255, 255, 0.15) !important; /* زيادة وضوح الإطار */
+  border-radius: 0.75rem;
+  padding: 0.25rem 1rem !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  height: 48px !important; /* الارتفاع المعياري الذهبي لـ UI لتجنب التمدد الرأسي العشوائي */
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+  &:focus-within {
+    border-color: $gold-sun !important; /* إطار ذهبي مشع وحاد عند الكتابة */
+    box-shadow: 0 0 0 4px rgba($gold-sun, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.4);
+    background: #070a12 !important;
+  }
+
+  .input-icon {
+    color: $gold-sun !important; /* تلوين الأيقونة بالذهبي الساطع المتباين */
+    font-size: 1.1rem !important;
+    margin-left: 0.75rem !important;
+  }
+
+  .custom-input {
+    width: 100%;
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    color: $bright-white !important; /* نصوص ناصعة البيض مقروءة بنسبة 100% */
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem !important;
+    height: 100%;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.35) !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   تطوير كروت اختيار الوظيفة لملء العرض الجديد (Wide & Balance Role Cards)
+   ========================================================================== */
+.role-selection-section {
+  margin: 0.25rem 0 !important;
+  width: 100%;
+}
+
+.role-buttons-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem !important; /* تماسك هندسي ممتاز لمنع تشتت الكروت */
+  width: 100%;
+}
+
+.role-card {
+  background: $bg-card-solid !important; /* خلفية صلبة تعزل تفاصيل البطاقة */
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 1rem;
+  padding: 1.1rem 1rem !important; /* حشو متزن يمنع البطاقة من الاستطالة المفرطة */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  min-height: 120px !important; /* ضمان بقاء البطاقتين بنفس الطول والعرض دائماً */
+
+  .role-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.6rem !important;
+    color: $slate-bright;
+    font-size: 1.25rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .role-name {
+    display: block !important;
+    color: $bright-white !important; /* نص ناصع ومتباين جداً */
+    font-weight: 800 !important;
+    font-size: 0.95rem !important;
+    margin-bottom: 0.2rem !important;
+  }
+
+  .role-desc {
+    display: block !important;
+    color: $slate-muted !important;
+    font-size: 0.75rem !important;
+    font-weight: 500;
+  }
+
+  .active-check {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    color: $gold-sun;
+    font-size: 1.2rem !important;
+  }
+
+  /* حالة الكارت المختار النشط (Active Mode) */
+  &.active {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border-color: $gold-sun !important; /* حد ذهبي صريح لبيان التثبيت */
+    box-shadow: 0 10px 20px -10px rgba($gold-sun, 0.3) !important;
+    transform: translateY(-2px);
+
+    .role-icon-wrapper {
+      background: $gold-sun !important;
+      color: #0f172a !important;
+      box-shadow: 0 0 15px rgba($gold-sun, 0.4);
+    }
+
+    .role-name { color: $gold-sun !important; }
+    .role-desc { color: $bright-white !important; }
+  }
+
+  &:hover:not(.active) {
+    background: #1e2538 !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-1px);
+  }
+}
+
+/* ==========================================================================
+   إصلاح اتزان حجم ومحاذاة زر التثبيت السفلي (The Executive Action Button)
+   ========================================================================== */
+.master-submit-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  margin-top: 0.5rem !important;
+
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+  border: 1px solid $gold-sun !important; /* حد تطريزي فاخر وبارز يماثل أبعاد الحقول وكروت الوظائف */
+  color: $bright-white !important;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800 !important;
+  font-size: 0.95rem !important;
+
+  /* الارتفاع متطابق برمجياً تماماً مع الحقول الفوقية (48px) لثبات المحاذاة والنسب */
+  height: 48px !important;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem !important;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5) !important;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+  .btn-label {
+    letter-spacing: 0.5px;
+  }
+
+  .btn-icon {
+    font-size: 1rem !important;
+    color: $gold-sun !important;
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, #25334a 0%, #131d35 100%) !important;
+    border-color: #fbbf24 !important;
+    transform: translateY(-1px);
+    box-shadow:
+      0 12px 25px -5px rgba(0, 0, 0, 0.6),
+      0 0 15px rgba($gold-sun, 0.25) !important;
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 15px -5px rgba(0, 0, 0, 0.5) !important;
+  }
+}

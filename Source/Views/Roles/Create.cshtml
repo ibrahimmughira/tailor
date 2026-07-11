@@ -1,0 +1,36 @@
+﻿@model RoleViewModel
+
+@{
+    ViewBag.Title="Roles | Create";
+}
+<div class="flex h-full flex-col justify-center">
+    <div class="mx-auto mt-7 w-1/4 rounded-xl border-gray-200 bg-white shadow-sm dark:bg-neutral-900 dark:border-neutral-700">
+        <div class="p-4 sm:p-7">
+            <div class="text-center">
+                <h1 class="block text-2xl font-bold text-gray-800 dark:text-white">New Role</h1>
+            </div>
+            <div class="mt-5">
+                <!-- Form -->
+                <form method="post" asp-action="create">
+                    <div class="grid gap-y-4">
+                        <!-- Form Group -->
+                        <div>
+                            <label asp-for="Name" class="mb-2 me-2 w-5 rounded bg-blue-100 p-1.5 text-xs font-medium text-blue-800 dark:bg-blue-900 dark:text-blue-300"></label>
+                            <div class="relative mt-2">
+                                <input asp-for="Name" class="block w-full rounded-lg border-gray-200 px-4 py-3 text-sm focus:border-blue-500 focus:ring-blue-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-neutral-900 dark:border-neutral-700 dark:text-neutral-400 dark:placeholder-neutral-500 dark:focus:ring-neutral-600" required aria-describedby="Name-error" placeholder="Name Role">
+                                <div class="pointer-events-none absolute inset-y-0 end-0 hidden pe-3">
+                                    <svg class="size-5 text-red-500" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4zm.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="mt-2 hidden text-xs text-red-600" id="email-error">Please include a valid email address so we can get back to you</p>
+                        </div>
+                        <button type="submit" class="inline-flex w-full items-center justify-center gap-x-2 rounded-lg border border-transparent bg-blue-600 px-4 py-3 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none">New Role</button>
+                    </div>
+                </form>
+                <!-- End Form -->
+            </div>
+        </div>
+    </div>
+</div>

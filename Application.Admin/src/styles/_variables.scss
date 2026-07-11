@@ -1,0 +1,15 @@
+:root {
+  --atelier-bg: #0b0f19;
+  --atelier-card: #111726;
+  --atelier-gold: #f59e0b;
+  --atelier-gold-soft: #fcd34d;
+  --atelier-text: #ffffff;
+  --atelier-muted: #94a3b8;
+}
+
+/* SCSS Variables */
+$bg: var(--atelier-bg);
+$card: var(--atelier-card);
+$gold: var(--atelier-gold);
+$text: var(--atelier-text);
+$muted: var(--atelier-muted);

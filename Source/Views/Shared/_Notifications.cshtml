@@ -1,0 +1,88 @@
+﻿
+<style>
+    .customAlert {
+        position: fixed;
+        top: 25px;
+        right: 25px;
+        z-index: 2;
+        transition: all 0.2s steps(99999999999999999);
+        width: 325px;
+        font-size: larger;
+        border: 0px;
+        padding: 5px;
+        background-color: white;
+    }
+
+        .customAlert:hover {
+            background-color: #e9ecef;
+        }
+</style>
+
+
+@if (TempData["success"] is not null) {
+    <div class="customAlert alert alert-success border-start border-success border-5 rounded-0 d-flex align-items-center flex-row p-0 shadow" role="alert">
+        <div class="d-flex align-items-center justify-content-center text-center" style="width:45px;">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="d-flex flex-column w-75">
+            <strong class="">Success</strong>
+            <div class="ps-2"> @TempData["success"]</div>
+        </div>
+        <div class="">
+            <span class="btn bg-gradient border-0" style="outline:none;"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+    </div>
+}
+@if (TempData["error"] is not null) {
+    <div class="customAlert alert alert-danger border-start border-danger border-5 rounded-0 d-flex align-items-center flex-row p-0 shadow" role="alert">
+        <div class="d-flex align-items-center justify-content-center text-center" style="width:45px;">
+            <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <div class="d-flex flex-column w-75">
+            <strong class="">Error</strong>
+            <div class="ps-2"> @TempData["error"]</div>
+        </div>
+        <div class="">
+            <span class="btn bg-gradient border-0 p-0" style="outline:none;"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+    </div>
+}
+@if (TempData["warning"] is not null) {
+    <div class="customAlert alert alert-warning border-start border-warning border-5 rounded-0 d-flex align-items-center flex-row p-0 shadow" role="alert">
+        <div class="d-flex align-items-center justify-content-center text-center" style="width:45px;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div class="d-flex flex-column w-75">
+            <strong class="">warning</strong>
+            <div class="ps-2"> @TempData["warning"]</div>
+        </div>
+        <div class="">
+            <span class="btn bg-gradient border-0 p-0" style="outline:none;"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+    </div>
+}
+@if (TempData["info"] is not null) {
+    <div class="customAlert alert alert-primary border-start border-primary border-5 rounded-0 d-flex align-items-center flex-row p-0 shadow" role="alert">
+        <div class="d-flex align-items-center justify-content-center text-center" style="width:45px;">
+            <i class="fa-solid fa-circle-question"></i>
+        </div>
+        <div class="d-flex flex-column w-75">
+            <strong class="">info</strong>
+            <div class="ps-2"> @TempData["info"]</div>
+        </div>
+        <div class="">
+            <span class="btn bg-gradient border-0 p-0" style="outline:none;"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+    </div>
+}
+
+<script asp-append-version="true">
+    var Alerts = document.querySelector(".customAlert");
+
+    if (Alerts != null) {
+        setTimeout(() => {
+            Alerts.classList.add("DeleteScale")
+        }, 3000)
+    }
+
+</script>

@@ -1,0 +1,123 @@
+<div class="workers-card text-right animate-fade-in" dir="rtl">
+  <div class="flex justify-between items-center mb-6 gap-4">
+    <div>
+      <h2 class="text-xl font-bold text-white tracking-wide">إدارة طاقم العمل</h2>
+      <p class="text-xs text-[#d8c3ad]/60 mt-1">التحكم في بيانات الخياطين، القاصّين والمشرفين</p>
+    </div>
+    <p-button
+      label="إضافة عامل جديد"
+      icon="pi pi-plus"
+      (onClick)="openForm()"
+      styleClass="luxury-action-btn"
+    />
+  </div>
+
+  <div class="flex gap-2 mb-6 flex-wrap select-none">
+    <button (click)="filterByType(undefined)" class="filter-chip" [class.active]="!selectedType()">
+      الكل
+    </button>
+
+    @for (type of workerTypes; track type) {
+      <button
+        (click)="filterByType(type)"
+        class="filter-chip"
+        [class.active]="selectedType() === type"
+      >
+        {{ translateType(type) }}
+      </button>
+    }
+  </div>
+
+  <div class="table-responsive-wrapper">
+    <p-table
+      [value]="workers()"
+      [loading]="loading()"
+      styleClass="p-datatable-sm luxury-table"
+      [rows]="10"
+      [paginator]="true"
+      [rowsPerPageOptions]="[5, 10, 20]"
+      responsiveLayout="scroll"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="text-center w-16">الصورة</th>
+          <th>الاسم بالكامل</th>
+          <th>نوع الحساب</th>
+          <th>المسمى الوظيفي</th>
+          <th>تاريخ التوظيف</th>
+          <th>الحالة</th>
+          <th class="text-center w-36">إجراءات</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-worker>
+        <tr class="table-row-hover">
+          <td class="text-center">
+            <img
+              [src]="worker.imageUrl || '/assets/no-image.jpg'"
+              [alt]="worker.fullName"
+              class="worker-avatar"
+            />
+          </td>
+          <td class="font-semibold text-white">{{ worker.fullName }}</td>
+          <td>
+            <span class="type-badge">
+              {{ translateType(worker.type) }}
+            </span>
+          </td>
+          <td class="text-[#d4e4fa]/90">{{ worker.jobTitle }}</td>
+          <td class="text-[#d8c3ad]/80 font-mono text-xs">
+            {{ worker.hireDate | date: 'yyyy/MM/dd' }}
+          </td>
+          <td>
+            <span class="status-badge" [class.active]="worker.isActive">
+              {{ worker.isActive ? 'نشط' : 'غير نشط' }}
+            </span>
+          </td>
+          <td>
+            <div class="flex justify-center gap-1">
+              <p-button
+                icon="pi pi-pencil"
+                [text]="true"
+                [rounded]="true"
+                severity="info"
+                pTooltip="تعديل البيانات"
+                tooltipPosition="top"
+                (onClick)="openForm(worker)"
+              />
+              <p-button
+                icon="pi pi-key"
+                [text]="true"
+                [rounded]="true"
+                severity="warn"
+                pTooltip="إعادة تعيين الـ PIN"
+                tooltipPosition="top"
+                (onClick)="generateResetPin(worker)"
+              />
+              <p-button
+                icon="pi pi-trash"
+                [text]="true"
+                [rounded]="true"
+                severity="danger"
+                pTooltip="حذف العامل"
+                tooltipPosition="top"
+                (onClick)="deleteWorker(worker)"
+              />
+              <p-button icon="pi pi-lock-open" text rounded size="small" (onClick)="openResetPasswordDialog(worker)" severity="warn" />
+              <p-button icon="pi pi-eye" text rounded size="small" (onClick)="showActivationPin(worker)" severity="info" />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" class="text-center py-8 text-[#d8c3ad]/40">
+            <i class="pi pi-users text-3xl mb-2 block"></i>
+            لا يوجد عمال مسجلين في هذه الفئة حالياً.
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

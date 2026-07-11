@@ -1,0 +1,105 @@
+####################################################
+# Ignore Projects
+####################################################
+
+####################################################
+# Build Output
+####################################################
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+publish/
+artifacts/
+
+####################################################
+# Node / Angular
+####################################################
+node_modules/
+.angular/
+.angular/cache/
+dist/
+out-tsc/
+tmp/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+libpeerconnection.log
+testem.log
+typings/
+
+####################################################
+# Visual Studio
+####################################################
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.vscode/
+####################################################
+# Rider / ReSharper
+####################################################
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+####################################################
+# User Files
+####################################################
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+####################################################
+# Logs
+####################################################
+*.log
+
+####################################################
+# NuGet
+####################################################
+packages/
+*.nupkg
+*.snupkg
+
+####################################################
+# ASP.NET Core
+####################################################
+appsettings.Development.json
+Source/wwwroot/images/**
+Source/wwwroot/assets/images/**
+Source/wwwroot/assets/Warehouse/**
+Source/wwwroot/assets/Sizes/**
+Source/wwwroot/uploads/Sizes/**
+####################################################
+# Secrets
+####################################################
+secrets.json
+
+####################################################
+# Test Results
+####################################################
+TestResults/
+BenchmarkDotNet.Artifacts/
+
+####################################################
+# OS Files
+####################################################
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+####################################################
+# Temporary Files
+####################################################
+*.tmp
+*.temp
+*.cache
+*.bak
+*.old

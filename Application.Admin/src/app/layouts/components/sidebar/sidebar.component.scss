@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  // لا نحدد عرضًا ثابتًا هنا، نستخدم Tailwind classes في القالب
+}
+
+// تنسيق القائمة عند الطي
+:host ::ng-deep {
+  .p-panelmenu {
+    .p-menuitem-link {
+      .w-20 & {
+        justify-content: center;
+        padding-right: 0.5rem !important;
+        padding-left: 0.5rem !important;
+      }
+    }
+    .p-menuitem-text,
+    .p-panelmenu-icon {
+      .w-20 & {
+        display: none;
+      }
+    }
+  }
+}

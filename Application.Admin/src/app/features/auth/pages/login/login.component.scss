@@ -1,0 +1,232 @@
+// لوحة الألوان الملكية (The Midnight Atelier Palette)
+$text-silver: #f1f5f9;
+$text-muted-slate: #94a3b8;
+$gold-tailor: #d97706;
+$gold-light: #fef08a;
+$card-input-bg: rgba(15, 23, 42, 0.6);
+$global-border: rgba(255, 255, 255, 0.08);
+
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; /* زيادة المسافة لمنح العناصر مساحة للتنفس */
+  direction: rtl;
+}
+
+/* ==========================================================================
+   تحسين قسم الهيدر (Luxury Form Header)
+   ========================================================================== */
+.form-header {
+  text-align: center;
+  position: relative;
+  padding-bottom: 0.5rem;
+
+  .form-title {
+    font-size: 1.75rem; /* تكبير الخط قليلاً ليعطي انطباعاً قوياً */
+    font-weight: 850;
+    // تأثير التدرج اللوني الفاخر للنص (فضي ينتهي بلمسة ذهبية دافئة)
+    background: linear-gradient(135deg, #ffffff 30%, #fcd34d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  .form-subtitle {
+    font-size: 0.85rem;
+    color: $text-muted-slate;
+    line-height: 1.6;
+    max-width: 340px;
+    margin: 0 auto;
+    font-weight: 500;
+  }
+
+  // خط تطريز سفلي رفيع جداً يفصل الهيدر بنعومة عن الفورم
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -0.5rem;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba($gold-tailor, 0.3), transparent);
+  }
+}
+
+// نموذج الدخول وحقول الإدخال
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin-top: 0.5rem;
+}
+
+.input-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+// التنسيق الموحد للحقول
+.custom-input-group {
+  display: flex;
+  align-items: center;
+  background: $card-input-bg;
+  border: 1px solid $global-border;
+  border-radius: 0.75rem;
+  padding: 0.3rem 0.85rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:focus-within {
+    border-color: rgba($gold-tailor, 0.4);
+    box-shadow: 0 0 0 3px rgba($gold-tailor, 0.1);
+    background: rgba(15, 23, 42, 0.8);
+  }
+
+  .input-icon {
+    color: $text-muted-slate;
+    font-size: 0.95rem;
+    margin-left: 0.6rem;
+  }
+
+  .custom-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: $text-silver;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.65rem 0;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+// روابط المساعدة وتذكرني
+.forgot-password-link {
+  font-size: 0.8rem;
+  color: rgba($gold-tailor, 0.85);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+
+  &:hover { color: #f59e0b; }
+}
+
+.checkbox-label {
+  font-size: 0.85rem;
+  color: $text-muted-slate;
+  cursor: pointer;
+  user-select: none;
+  margin-right: 0.5rem;
+  font-weight: 500;
+}
+
+::v-deep .custom-checkbox .p-checkbox-box {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  background: $card-input-bg !important;
+  border-radius: 0.35rem;
+
+  &.p-highlight {
+    border-color: $gold-tailor !important;
+    background: $gold-tailor !important;
+    .p-checkbox-icon { color: #0f172a !important; }
+  }
+}
+
+/* ==========================================================================
+   تحسين زر الدخول كلياً (The Haute Couture Master Button)
+   ========================================================================== */
+// لوحة الألوان الملكية المعتمدة
+$text-silver: #f1f5f9;
+$gold-tailor: #d97706;
+$gold-glow: rgba(217, 119, 6, 0.25);
+$bg-button-dark: #0f172a; // اللون الكحلي الأردوازي المطابق لقلب الخلفية
+
+/* ==========================================================================
+   صقل وتطويع زر الدخول الفاخر (Haute Couture Submit Button)
+   ========================================================================== */
+// لوحة الألوان الملكية المصقولة
+$text-silver: #f1f5f9;
+$text-muted-slate: #94a3b8;
+$gold-tailor: #d97706;
+$gold-glow: rgba(217, 119, 6, 0.15); // تقليل التوهج ليكون أكثر خفوتًا وأناقة
+$bg-button-dark: #0f172a;
+
+.master-submit-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+
+  // تدرج لوني عميق جداً ومريح للعين في الوضع المظلم
+  background: linear-gradient(135deg, #111625 0%, #090d16 100%);
+
+  // حد رفيع جداً ومطرز يتناغم تماماً مع حواف الكارت الزجاجي
+  border: 1px solid rgba($gold-tailor, 0.25);
+
+  color: $text-silver;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.9rem 1.75rem; /* حشو متزن يمنح الزر هيبة وثبات */
+  border-radius: 0.8rem; /* تدوير أطراف مريح متناسق مع الحقول */
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem; /* مسافة مدروسة بين النص والسهم */
+  cursor: pointer;
+
+  // ظلال عميقة ناعمة تدمج الزر في قلب التصميم دون نشوز
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0px rgba(255, 255, 255, 0.05);
+
+  // أنيميشن فائق النعومة لجميع الحالات التفاعلية
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+
+  .btn-label {
+    letter-spacing: 0.3px;
+    font-weight: 600;
+  }
+
+  .btn-icon {
+    font-size: 0.85rem;
+    color: rgba($text-silver, 0.8);
+    // تأخير طفيف لحركة السهم ليعطي شعوراً بالفخامة الثقيلة
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  // تأثيرات التمرير الذكية واللطيفة للغاية (Hover State)
+  &:hover {
+    background: linear-gradient(135deg, #161d30 0%, #0f1524 100%);
+    border-color: rgba($gold-tailor, 0.5); /* زيادة طفيفة جداً في السطوع دون مبالغة */
+    transform: translateY(-1px); /* رفع خفيف ومريح بصرياً */
+
+    box-shadow:
+      0 12px 24px -6px rgba(0, 0, 0, 0.6),
+      0 0 15px $gold-glow; /* توهج سديمي خافت مدمج بالخلفية الجديدة */
+
+    .btn-icon {
+      transform: translateX(-3px); /* حركة رشيقة ومحدودة للسهم نحو اليمين/اليسار لتأكيد الاتجاه */
+    }
+  }
+
+  // حالة الضغط (Active State)
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 15px -6px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(135deg, #0f1320 0%, #070a11 100%);
+  }
+}

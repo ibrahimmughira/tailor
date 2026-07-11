@@ -1,0 +1,30 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.hs-stepper-completed {
+    @apply shrink-0 group-focus:bg-gray-200 flex size-7 items-center justify-center rounded-full bg-gray-100 font-medium text-gray-800 dark:bg-neutral-700 dark:text-white hs-stepper-active:bg-blue-600 hs-stepper-active:text-white hs-stepper-success:bg-blue-600 hs-stepper-success:text-white hs-stepper-completed:bg-teal-500 dark:group-focus:bg-gray-600 dark:hs-stepper-active:bg-blue-500 dark:hs-stepper-success:bg-blue-500 dark:hs-stepper-completed:bg-teal-500 hs-stepper-completed:group-focus:bg-teal-600 dark:hs-stepper-completed:group-focus:bg-teal-600;
+}
+
+#stepperHeader .step {
+    position: relative;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: default;
+    transition: color 0.2s;
+}
+
+    #stepperHeader .step.active {
+        color: #2563eb;
+        font-weight: 700;
+    }
+
+    #stepperHeader .step.completed {
+        color: #16a34a;
+    }
+
+        #stepperHeader .step.completed::after {
+            content: ' ✓';
+            color: #16a34a;
+        }

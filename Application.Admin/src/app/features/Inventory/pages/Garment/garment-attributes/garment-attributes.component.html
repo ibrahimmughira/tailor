@@ -1,0 +1,221 @@
+<p-toast position="top-left"></p-toast>
+<div class="p-4 max-w-5xl mx-auto">
+  <p-card styleClass="shadow-md">
+    <div class="flex flex-col gap-6">
+      <h2 class="text-xl font-bold text-center">إدارة خصائص الملابس</h2>
+
+      <!-- اختيار الفئة -->
+      <div class="flex flex-col gap-1">
+        <label class="text-sm font-medium"
+          >اختر فئة الملبس <span class="text-red-500">*</span></label
+        >
+        <p-select
+          [options]="garmentCategories()"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="اختر الفئة"
+          (onChange)="onCategoryChange($event.value)"
+          styleClass="w-full"
+        ></p-select>
+      </div>
+
+      <!-- المحتوى بعد اختيار الفئة -->
+      @if (selectedCategoryId()) {
+        <!-- الخصائص الحالية -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-lg font-semibold">الخصائص الحالية</h3>
+
+          @if (attributes().length === 0) {
+            <p class="text-gray-500 bg-gray-50 p-4 rounded border text-center">
+              لا توجد خصائص مضافة لهذه الفئة بعد.
+            </p>
+          } @else {
+            @for (attr of attributes(); track attr.id) {
+              <p-panel [toggleable]="true" [collapsed]="true" styleClass="mb-3">
+                <ng-template pTemplate="header">
+                  <div class="flex justify-between items-center w-full">
+                    <span class="font-semibold">{{ attr.name }}</span>
+                    <button
+                      pButton
+                      icon="pi pi-trash"
+                      class="p-button-rounded p-button-danger p-button-text p-button-sm"
+                      (click)="deleteAttribute(attr.id)"
+                      pTooltip="حذف الخاصية"
+                    ></button>
+                  </div>
+                </ng-template>
+
+                <!-- خيارات الخاصية -->
+                <div
+                  class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-h-64 overflow-y-auto p-1"
+                >
+                  @for (opt of attr.options; track opt.id) {
+                    <div
+                      class="bg-atelier-slate-bg rounded-lg p-3 flex flex-col items-center gap-2 shadow-sm hover:shadow-md transition-shadow"
+                    >
+                      <img
+                        [src]="getImageSrc(opt.imageUrl)"
+                        [alt]="opt.value"
+                        class="w-16 h-16 object-cover rounded-full border"
+                        onError="this.src='assets/no-image.png'"
+                      />
+                      <p class="font-medium text-sm text-center">{{ opt.value }}</p>
+                      @if (opt.componentId) {
+                        <p-tag
+                          [value]="
+                            'مكون: ' +
+                            getComponentName(opt.componentId) +
+                            ' (+' +
+                            (opt.additionalQuantity || 0) +
+                            ')'
+                          "
+                          severity="info"
+                          styleClass="text-xs"
+                        ></p-tag>
+                      }
+                    </div>
+                  }
+                </div>
+
+                @if (attr.options.length === 0) {
+                  <p class="text-sm text-center py-2">لا توجد خيارات مضافة لهذه الخاصية.</p>
+                }
+              </p-panel>
+            }
+          }
+
+          <p-divider></p-divider>
+
+          <!-- نموذج إضافة خاصية جديدة -->
+          <div class="flex flex-col gap-4">
+            <h3 class="text-lg font-semibold">إضافة خاصية جديدة</h3>
+            <form [formGroup]="addForm" class="flex flex-col gap-5">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1">
+                  <label class="text-sm font-medium"
+                    >اسم الخاصية <span class="text-red-500">*</span></label
+                  >
+                  <input
+                    pInputText
+                    formControlName="name"
+                    class="w-full"
+                    placeholder="مثال: الياقة"
+                  />
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="text-sm font-medium">صورة توضيحية (اختياري)</label>
+                  <input
+                    pInputText
+                    formControlName="imageUrl"
+                    class="w-full"
+                    placeholder="رابط الصورة (أو ارفع)"
+                  />
+                </div>
+              </div>
+
+              <!-- قسم الخيارات -->
+              <div class="flex flex-col gap-3">
+                <div class="flex justify-between items-center">
+                  <label class="text-sm font-semibold">الخيارات</label>
+                  <button
+                    pButton
+                    type="button"
+                    icon="pi pi-plus"
+                    label="إضافة خيار"
+                    severity="danger"
+                    (click)="addOption()"
+                  ></button>
+                </div>
+
+                <div formArrayName="options" class="space-y-4">
+                  @for (opt of optionsArray.controls; track $index; let i = $index) {
+                    <p-panel>
+                      <div [formGroup]="$any(opt)" class="">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                          <!-- اسم القيمة -->
+                          <div class="flex flex-col gap-1">
+                            <label class="text-xs font-medium text-gray-500">القيمة *</label>
+                            <input
+                              pInputText
+                              formControlName="value"
+                              class="w-full"
+                              placeholder="مثال: ياقة واقفة"
+                            />
+                          </div>
+
+                          <!-- ربط المكون (اختياري) -->
+                          <div class="flex flex-col gap-1">
+                            <label class="text-xs font-medium text-gray-500"
+                              >المكون (اختياري)</label
+                            >
+                            <p-select
+                              [options]="components()"
+                              optionLabel="label"
+                              optionValue="value"
+                              formControlName="componentId"
+                              placeholder="اختر مكون"
+                              styleClass="w-full"
+                            ></p-select>
+                          </div>
+
+                          <!-- كمية إضافية -->
+                          <div class="flex flex-col gap-1">
+                            <label class="text-xs font-medium text-gray-500">كمية إضافية</label>
+                            <p-inputNumber
+                              formControlName="additionalQuantity"
+                              styleClass="w-full"
+                              [min]="0"
+                            ></p-inputNumber>
+                          </div>
+                        </div>
+
+                        <!-- رفع صورة الخيار -->
+                        <div class="mt-3 flex items-center gap-3">
+                          <p-fileUpload
+                            mode="basic"
+                            accept="image/*"
+                            [maxFileSize]="1000000"
+                            (onSelect)="onOptionImageSelected(i, $event)"
+                            chooseLabel="صورة الخيار"
+                            styleClass="p-button-sm p-button-outlined"
+                          ></p-fileUpload>
+                          @if (optionImageFiles()[i]) {
+                            <p-tag
+                              value="تم اختيار صورة"
+                              severity="success"
+                              styleClass="text-xs"
+                            ></p-tag>
+                          }
+                          <button
+                            pButton
+                            type="button"
+                            icon="pi pi-trash"
+                            class="p-button-rounded p-button-text p-button-danger p-button-sm ml-auto"
+                            (click)="removeOption(i)"
+                            pTooltip="حذف الخيار"
+                          ></button>
+                        </div>
+                      </div>
+                    </p-panel>
+                  }
+                </div>
+              </div>
+
+              <!-- زر الحفظ -->
+              <div class="flex justify-center mt-2">
+                <button
+                  pButton
+                  label="حفظ الخاصية"
+                  icon="pi pi-save"
+                  severity="success"
+                  [disabled]="addForm.invalid"
+                  (click)="saveAttribute()"
+                ></button>
+              </div>
+            </form>
+          </div>
+        </div>
+      }
+    </div>
+  </p-card>
+</div>

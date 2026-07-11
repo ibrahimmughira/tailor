@@ -1,0 +1,9 @@
+﻿global using Application.Core.IRepository;
+global using Application.Core.IServices;
+global using Application.Core.ViewModels;
+global using Microsoft.EntityFrameworkCore;
+global using Application.Core.Models;
+global using AutoMapper;
+global using Application.Domain.Entities;
+global using Application.Infrastructure.Data;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;

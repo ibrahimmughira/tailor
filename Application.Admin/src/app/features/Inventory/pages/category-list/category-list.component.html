@@ -1,0 +1,93 @@
+    <div class="p-4" dir="rtl">
+      <!-- الهيدر -->
+      <div class="flex justify-content-between align-items-center mb-3">
+        <h1 class="text-2xl font-bold">إدارة الفئات</h1>
+        <div class="flex gap-2">
+          <span class="p-input-icon-right">
+            <i class="pi pi-search"></i>
+            <input
+              #searchInput
+              pInputText
+              type="text"
+              [value]="searchTerm()"
+              (input)="onSearch(searchInput.value)"
+              placeholder="بحث..."
+              class="w-64"
+            />
+          </span>
+          <button
+            pButton
+            icon="pi pi-plus"
+            label="إضافة فئة"
+            (click)="openAddDialog()"
+          ></button>
+        </div>
+      </div>
+
+      <!-- الجدول -->
+      <p-table
+        #dt
+        [value]="store.data()"
+        [lazy]="true"
+        (onLazyLoad)="loadCategories($event)"
+        [paginator]="true"
+        [rows]="store.pageSize()"
+        [first]="first()"
+        [totalRecords]="store.totalRecords()"
+        [rowsPerPageOptions]="[5, 10, 20, 50]"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="عرض {first} إلى {last} من {totalRecords} فئة"
+        [loading]="store.loading()"
+        [sortMode]="'single'"
+        styleClass="p-datatable-striped"
+        responsiveLayout="scroll"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>#</th>
+            <th pSortableColumn="name">اسم الفئة <p-sortIcon field="name"></p-sortIcon></th>
+            <th>عدد المكونات</th>
+            <th>عدد الخصائص</th>
+            <th>تاريخ الإنشاء</th>
+            <th class="text-center">إجراءات</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-item let-i="rowIndex">
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.componentCount }}</td>
+            <td>{{ item.attributeCount }}</td>
+            <td>{{ item.createdAt | date: 'yyyy/MM/dd HH:mm' }}</td>
+            <td class="text-center">
+              <button
+                pButton
+                icon="pi pi-pencil"
+                class="p-button-rounded p-button-text p-button-sm"
+                (click)="openEditDialog(item.id)"
+                pTooltip="تعديل"
+                tooltipPosition="top"
+              ></button>
+              <button
+                pButton
+                icon="pi pi-trash"
+                class="p-button-rounded p-button-text p-button-danger p-button-sm"
+                (click)="confirmDelete(item.id)"
+                pTooltip="حذف"
+                tooltipPosition="top"
+              ></button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+      <!-- Spinner اختياري خارج الجدول -->
+      @if (store.loading()) {
+        <div class="flex justify-content-center mt-3">
+          <p-progressSpinner></p-progressSpinner>
+        </div>
+      }
+
+      <p-confirmDialog [style]="{ minWidth: '400px' }"></p-confirmDialog>
+      <p-toast position="bottom-left"></p-toast>
+    </div>

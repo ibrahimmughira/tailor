@@ -1,0 +1,76 @@
+<form [formGroup]="Form()" class="flex flex-col gap-4 p-4 font-cairo" (submit)="Submit()">
+  <!-- الحالة -->
+  <div>
+    <label class="block mb-1">الحالة</label>
+    <p-select [options]="OrderStore.orderStatuses()" formControlName="status" styleClass="w-full" />
+  </div>
+
+  <!-- الخياط المسؤول -->
+  <div>
+    <label class="block mb-1">الخياط المسؤول</label>
+    <p-select
+      [options]="TailorStore.Tailors()"
+      formControlName="tailorId"
+      optionLabel="email"
+      optionValue="id"
+      [filter]="true"
+      class="w-full"
+      placeholder="اختر خياطاً"
+    />
+  </div>
+
+  <!-- الخصم (المقدم) -->
+  <div>
+    <label class="block mb-1">الخصم / المقدم</label>
+    <p-inputNumber formControlName="discount" mode="currency" currency="EGP" styleClass="w-full" />
+  </div>
+
+  <!-- السعر الإجمالي -->
+  <div>
+    <label class="block mb-1">السعر الإجمالي</label>
+    <p-inputNumber
+      formControlName="totalPrice"
+      mode="currency"
+      currency="EGP"
+      styleClass="w-full"
+    />
+  </div>
+
+  <!-- تاريخ التسليم -->
+  <div>
+    <label class="block mb-1">موعد التسليم</label>
+    <p-datepicker
+      class="w-full"
+      formControlName="deliveryAfter"
+      [showTime]="true"
+      [hourFormat]="'12'"
+      [showSeconds]="true"
+      [showIcon]="true"
+      [showClear]="true"
+      [showButtonBar]="true"
+      [focusTrap]="true"
+      dateFormat="dd/mm/yy"
+    />
+  </div>
+
+  <!-- ملاحظات المدير -->
+  <div>
+    <label class="block mb-1">ملاحظات المدير</label>
+    <textarea
+      pTextarea
+      formControlName="adminNotes"
+      rows="5"
+      cols="30"
+      class="w-full resize-none border p-2 shadow-sm outline-none"
+      placeholder="ملاحظات خاصة تظهر للإدارة فقط..."
+    ></textarea>
+  </div>
+
+  <!-- أزرار -->
+  <div class="flex justify-end gap-2 mt-4">
+    <button pButton type="submit">
+      <i class="pi pi-check" pButtonIcon></i>
+      <span pButtonLabel>حفظ التعديل </span>
+    </button>
+  </div>
+</form>

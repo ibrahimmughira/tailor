@@ -1,0 +1,58 @@
+﻿@inject SignInManager<ApplicationUser> _signInManager
+<!DOCTYPE html>
+<html class="" dir="ltr">
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="~/css/output.css" asp-append-version="true" />
+    @await RenderSectionAsync("Css", false)
+</head>
+
+<body class="bg-gray-50 transition-all duration-300 dark:bg-neutral-900 lg:hs-overlay-layout-open:ps-[260px]">
+    <!-- ========== MAIN CONTENT ========== -->
+
+    <main id="content">
+        <div class="z-20 sticky inset-x-0 top-0 border-y bg-white px-2 dark:bg-neutral-800 dark:border-neutral-700">
+            @if (_signInManager.IsSignedIn(User)) {
+                <partial name="_Navbar" />
+                <div class="flex items-center py-2">
+                    <!-- Breadcrumb -->
+                    <partial name="_Breadcrumb" />
+                    <!-- End Breadcrumb -->
+                </div>
+            }
+        </div>
+        <!-- End Breadcrumb -->
+        <partial name="_Sidebar" />
+        <!-- Content -->
+        <div class="container mx-auto">
+            <div class="space-y-4 p-4 sm:p-6 sm:space-y-6">
+                @RenderBody()
+            </div>
+
+        </div>
+        <!-- End Content -->
+
+    </main>
+    <partial name="_SpeedDial" />
+    <!-- ========== END MAIN CONTENT ========== -->
+</body>
+@await Html.PartialAsync("_Notifications");
+
+<script src="~/lib/jquery/jquery.min.js" ></script>
+<script src="~/lib/preline/preline.js" asp-append-version="true"></script>
+<script src="~/jqueryui/jquery-ui.min.js" ></script>
+<script src="~/lib/fontawesome-free-6.6.0-web/js/all.min.js"></script>
+@await RenderSectionAsync("Scripts", false)
+
+<script>
+    const html = document.querySelector('html');
+    const isLightOrAuto = localStorage.getItem('hs_theme') === 'light' || (localStorage.getItem('hs_theme') === 'auto' && !window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const isDarkOrAuto = localStorage.getItem('hs_theme') === 'dark' || (localStorage.getItem('hs_theme') === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    if (isLightOrAuto && html.classList.contains('dark')) html.classList.remove('dark');
+    else if (isDarkOrAuto && html.classList.contains('light')) html.classList.remove('light');
+    else if (isDarkOrAuto && !html.classList.contains('dark')) html.classList.add('dark');
+    else if (isLightOrAuto && !html.classList.contains('light')) html.classList.add('light');
+</script>
+</html>

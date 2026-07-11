@@ -1,0 +1,125 @@
+<header
+  class="h-16 bg-atelier-card shadow-sm flex items-center justify-between px-4 md:px-6 w-full"
+>
+  <!-- القسم الأيسر: زر الطي + عنوان الصفحة -->
+  <div class="flex items-center gap-4">
+    <button
+      (click)="toggle()"
+      class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors duration-200"
+      pTooltip="{{ collapsed() ? 'توسيع القائمة' : 'طي القائمة' }}"
+      tooltipPosition="bottom"
+    >
+      <i
+        class="pi text-xl"
+        [class.pi-bars]="collapsed()"
+        [class.pi-chevron-left]="!collapsed()"
+      ></i>
+    </button>
+
+    <h1 class="text-lg font-semibold hidden md:block">لوحة التحكم</h1>
+  </div>
+
+  <!-- القسم الأيمن: بحث، إشعارات، ملف شخصي -->
+  <div class="flex items-center gap-2 md:gap-4">
+    <!-- شريط البحث السريع -->
+    <div class="relative hidden md:block">
+      <span class="absolute inset-y-0 right-3 flex items-center">
+        <i class="pi pi-search"></i>
+      </span>
+      <input
+        type="text"
+        pInputText
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)"
+        (keyup.enter)="onSearch()"
+        placeholder="بحث عن طلب، قماش..."
+        class="w-64 h-10 pr-10 pl-4 rounded-lg border-gray-300 focus:border-blue-500 focus:ring-blue-500 text-sm"
+      />
+    </div>
+
+    <button
+      class="w-10 h-10 rounded-lg flex md:hidden items-center justify-center"
+      pTooltip="بحث"
+      tooltipPosition="bottom"
+    >
+      <i class="pi pi-search text-xl"></i>
+    </button>
+
+    <!-- الإشعارات -->
+    <button
+      #notifyBtn
+      class="w-10 h-10 rounded-lg flex items-center justify-center relative"
+      (click)="notifyPanel.toggle($event)"
+      pTooltip="الإشعارات"
+      tooltipPosition="bottom"
+    >
+      <i class="pi pi-bell text-xl"></i>
+      @if (notificationCount() > 0) {
+        <p-badge
+          [value]="notificationCount().toString()"
+          severity="danger"
+          styleClass="absolute top-1 right-1"
+        >
+        </p-badge>
+      }
+    </button>
+
+    <p-popover #notifyPanel [style]="{ width: '360px' }" [dismissable]="true">
+      <div class="p-3">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-semibold">الإشعارات</h3>
+          <span
+            class="text-xs text-blue-600 cursor-pointer hover:underline"
+            (click)="markAllAsRead()"
+          >
+            تحديد الكل كمقروء
+          </span>
+        </div>
+        <div class="space-y-3 max-h-80 overflow-y-auto">
+          @for (n of notifications(); track n.title) {
+            <div
+              class="flex items-start gap-3 p-2 rounded-lg hover:bg-atelier-gold-soft cursor-pointer transition"
+            >
+              <div class="w-10 h-10 rounded-full flex items-center justify-center {{ n.color }}">
+                <i class="pi {{ n.icon }}"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium">{{ n.title }}</p>
+                <p class="text-xs truncate">{{ n.description }}</p>
+                <p class="text-xs mt-1">{{ n.time }}</p>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="mt-3 text-center border-t pt-2">
+          <a routerLink="/notifications" class="text-sm text-blue-600 hover:underline"
+            >عرض كل الإشعارات</a
+          >
+        </div>
+      </div>
+    </p-popover>
+
+    <!-- قائمة المستخدم -->
+    <button
+      #userMenuBtn
+      class="flex items-center gap-2 h-10 px-2 rounded-lg transition"
+      (click)="userMenu.toggle($event)"
+    >
+      <p-avatar
+        [label]="!user().avatar ? userInitials() : ''"
+        [image]="user().avatar ?? ''"
+        styleClass="bg-blue-100 text-blue-700"
+        size="normal"
+        shape="circle"
+      >
+      </p-avatar>
+      <div class="hidden md:block text-right">
+        <p class="text-sm font-medium">{{ user().name }}</p>
+        <p class="text-xs">{{ user().role }}</p>
+      </div>
+      <i class="pi pi-chevron-down text-xs text-gray-400 ml-1 hidden md:block"></i>
+    </button>
+
+    <p-menu #userMenu [model]="userMenuItems()" [popup]="true" appendTo="body"></p-menu>
+  </div>
+</header>

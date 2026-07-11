@@ -1,0 +1,63 @@
+@model CreateOrderViewModel
+@{
+    ViewBag.Title = "Orders";
+}
+<div class="max-w-4xl mx-auto p-4">
+    <h2 class="text-2xl font-bold mb-6 text-center">طلب جديد</h2>
+
+    <!-- شريط الخطوات (Stepper) -->
+    <div id="stepperHeader" class="flex justify-between mb-8 border-b pb-2">
+        <div class="step active" data-step="1">العميل</div>
+        <div class="step" data-step="2">المنتج</div>
+        <div class="step" data-step="3">المقاسات</div>
+        <div class="step" data-step="4">المكونات</div>
+        <div class="step" data-step="5">التصميم</div>
+        <div class="step" data-step="6">التأكيد</div>
+    </div>
+
+    <!-- محتوى الخطوات -->
+    <form id="orderForm">
+        <!-- الخطوة 1: العميل -->
+        <div class="step-content" id="step1">
+            @await Html.PartialAsync("Components/DeepSeek/_CustomerStep", Model.Customers)
+        </div>
+
+        <!-- الخطوة 2: المنتج -->
+        <div class="step-content hidden" id="step2">
+            @await Html.PartialAsync("Components/DeepSeek/_GarmentStep", Model.GarmentCategories)
+        </div>
+
+        <!-- الخطوة 3: المقاسات (تحميل ديناميكي) -->
+        <div class="step-content hidden" id="step3"></div>
+
+        <!-- الخطوة 4: المكونات (تحميل ديناميكي) -->
+        <div class="step-content hidden" id="step4">
+            @await Html.PartialAsync("Components/DeepSeek/_ComponentsStep")
+        </div>
+
+        <!-- الخطوة 5: التصميم (تحميل ديناميكي) -->
+        <div class="step-content hidden" id="step5"></div>
+
+        <!-- الخطوة 6: التأكيد (تحميل ديناميكي) -->
+        <div class="step-content hidden" id="step6"></div>
+    </form>
+
+    <!-- أزرار التنقل -->
+    <div class="flex justify-between mt-6">
+        <button id="prevBtn" class="bg-gray-300 px-4 py-2 rounded hidden" onclick="prevStep()">السابق</button>
+        <button id="nextBtn" class="bg-blue-500 text-white px-4 py-2 rounded" onclick="nextStep()">التالي</button>
+        <button id="submitBtn" class="bg-green-500 text-white px-4 py-2 rounded hidden" onclick="submitOrder()">حفظ الطلب</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/orderStepper.js"></script>
+}
+
+@* @section Scripts {
+    <script src="~/js/Stepper.js" async asp-append-version="true"></script>
+    <script src="~/js/orders-archive.js" asp-append-version="true"></script>
+    <script src="~/js/orderStepper.js"></script>
+
+} *@
+

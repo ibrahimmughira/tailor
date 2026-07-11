@@ -1,0 +1,143 @@
+﻿@using Application.Core.ViewModels.Order
+@using Application.Domain.Common.Enums
+@model OrderListViewModel
+@{
+    ViewData["Title"] = "الطلبات";
+}
+
+<div class="container mx-auto px-4 py-6">
+    <!-- العنوان والفلترة -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">📋 قائمة الطلبات</h1>
+        <form method="get" class="w-full sm:w-auto">
+            <select name="status" onchange="this.form.submit()"
+                    class="block w-full rounded-lg border-gray-300 bg-white px-4 py-2 text-gray-700 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200">
+                <option value="">كل الحالات</option>
+                @foreach (OrderStatus val in Enum.GetValues(typeof(OrderStatus)))
+                {
+                    bool selected = Model.StatusFilter.HasValue && Model.StatusFilter.Value == val;
+                    <option value="@val" selected="@selected">@GetStatusDisplay(val)</option>
+                }
+            </select>
+        </form>
+    </div>
+
+    @if (!Model.Orders.Any())
+    {
+        <div class="bg-blue-50 text-blue-700 p-4 rounded-lg text-center">
+            <i class="fas fa-inbox mr-2"></i> لا توجد طلبات مطابقة للفلتر.
+        </div>
+    }
+    else
+    {
+        <div class="overflow-x-auto rounded-lg shadow ring-1 ring-gray-200">
+            <table class="min-w-full bg-white divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase">الطلب</th>
+                        <th class="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase">العميل</th>
+                        <th class="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase">المنتج</th>
+                        <th class="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase">المبلغ</th>
+                        <th class="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase">الحالة</th>
+                        <th class="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase">التسليم</th>
+                        <th class="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @foreach (var order in Model.Orders)
+                    {
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="px-4 py-3 whitespace-nowrap font-mono text-sm">#@order.OrderNumber</td>
+                            <td class="px-4 py-3">
+                                <div class="text-sm font-medium text-gray-900">@order.CustomerName</div>
+                                <div class="text-xs text-gray-500" dir="ltr">@order.CustomerPhone</div>
+                            </td>
+                            <td class="px-4 py-3 text-sm">@order.ProductName</td>
+                            <td class="px-4 py-3 text-sm">
+                                <span class="font-semibold">@order.TotalPrice.ToString("N2")</span>
+                                <span class="text-xs text-gray-500"> ر.س</span>
+                                @if (order.Discount > 0)
+                                {
+                                    <div class="text-xs text-green-600">المتبقي: @order.Remaining.ToString("N2")</div>
+                                }
+                            </td>
+                            <td class="px-4 py-3">@await Html.PartialAsync("Components/DeepSeek/_OrderStatusBadge", order.Status)</td>
+                            <td class="px-4 py-3 text-sm" dir="ltr">@order.DeliveryAfter.ToString("yyyy/MM/dd")</td>
+                            <td class="px-4 py-3">
+                                <div class="flex justify-center gap-1">
+                                    <a asp-action="Details" asp-route-id="@order.Id" class="text-blue-600 hover:text-blue-800 p-1" title="عرض">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@order.Id" class="text-gray-600 hover:text-gray-800 p-1" title="تعديل">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>
+                                    @if (order.Status != OrderStatus.Finished)
+                                    {
+                                        <form asp-action="UpdateStatus" method="post" class="inline" onsubmit="return confirm('إنهاء هذا الطلب؟')">
+                                            <input type="hidden" name="id" value="@order.Id" />
+                                            <input type="hidden" name="newStatus" value="@OrderStatus.Finished" />
+                                            <button type="submit" class="text-green-600 hover:text-green-800 p-1" title="إنهاء">
+                                                <i class="fas fa-check-circle"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                    @if (order.Status != OrderStatus.Finished && order.Status != OrderStatus.Cancelled)
+                                    {
+                                        <button onclick="confirmCancel(@order.Id, '@order.OrderNumber')"
+                                                class="text-yellow-600 hover:text-yellow-800 p-1" title="إلغاء الطلب">
+                                            <i class="fas fa-ban"></i>
+                                        </button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@functions {
+    string GetStatusDisplay(OrderStatus status)
+    {
+        return status switch
+        {
+            OrderStatus.Pending => "قيد الانتظار",
+            OrderStatus.InProgress => "قيد التنفيذ",
+            OrderStatus.Finished => "منتهي",
+            _ => status.ToString()
+        };
+    }
+}
+
+@section Scripts {
+    <script src="~/lib/sweetalert2@11.js"></script>
+    <script>
+
+        function confirmCancel(orderId, orderNumber) {
+            Swal.fire({
+                title: 'إلغاء الطلب؟',
+                text: `سيتم إلغاء الطلب رقم #${orderNumber} ولن يتم حذفه.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#eab308',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'نعم، ألغِ الطلب',
+                cancelButtonText: 'تراجع'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = document.createElement('form');
+                    form.method = 'delete';
+                    form.action = '/Orders/UpdateStatus';
+                    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+                    form.innerHTML = `<input type="hidden" name="id" value="${orderId}" />
+                                       <input type="hidden" name="newStatus" value="Cancelled" />
+                                       <input type="hidden" name="__RequestVerificationToken" value="${token}" />`;
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        }
+    </script>
+}

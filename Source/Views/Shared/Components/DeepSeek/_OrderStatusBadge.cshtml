@@ -1,0 +1,14 @@
+﻿@using Application.Domain.Common.Enums
+@model OrderStatus
+@{
+    (string bgColor, string textColor, string icon, string label) = Model switch
+    {
+        OrderStatus.Pending => ("bg-yellow-100", "text-yellow-800", "fa-clock", "قيد الانتظار"),
+        OrderStatus.InProgress => ("bg-blue-100", "text-blue-800", "fa-spinner fa-spin", "قيد التنفيذ"),
+        OrderStatus.Finished => ("bg-green-100", "text-green-800", "fa-check-circle", "منتهي"),
+        _ => ("bg-gray-100", "text-gray-800", "fa-question-circle", Model.ToString())
+    };
+}
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium @bgColor @textColor">
+    <i class="fas @icon"></i> @label
+</span>

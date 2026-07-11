@@ -1,0 +1,74 @@
+<div class="admin-action-wrapper">
+
+  <div class="form-header">
+    <h1 class="form-title">إضافة عضو للفريق</h1>
+    <p class="form-subtitle">قم بتعيين فرد جديد وتحديد مهامه داخل المشغل</p>
+  </div>
+
+  <form [formGroup]="addUserForm" (ngSubmit)="onSubmit()" class="admin-form">
+
+    <div class="input-field-group">
+      <label class="field-label">اسم الموظف الجديد</label>
+      <div class="custom-input-group">
+        <i class="pi pi-id-card input-icon"></i>
+        <input type="text" formControlName="fullName" placeholder="الاسم الرباعي للموظف" class="custom-input" />
+      </div>
+    </div>
+
+    <div class="input-field-group">
+      <label class="field-label">البريد الإلكتروني المهني</label>
+      <div class="custom-input-group">
+        <i class="pi pi-envelope input-icon"></i>
+        <input type="email" formControlName="email" placeholder="name@atelier.com" class="custom-input" />
+      </div>
+    </div>
+
+    <div class="role-selection-section">
+      <label class="field-label mb-4 block text-center">تحديد المسمى الوظيفي والمهام الإدارية</label>
+      <div class="role-buttons-container">
+
+        <div class="role-card" [class.active]="selectedRole === 'tailor'" (click)="selectRole('tailor')">
+          <div class="role-icon-wrapper">
+            <i class="pi pi-palette"></i>
+          </div>
+          <div class="role-info">
+            <span class="role-name">خياط محترف</span>
+            <span class="role-desc">إدارة الحياكة والقص</span>
+          </div>
+          <div class="active-check" *ngIf="selectedRole === 'tailor'">
+            <i class="pi pi-check-circle"></i>
+          </div>
+        </div>
+
+        <div class="role-card" [class.active]="selectedRole === 'manager'" (click)="selectRole('manager')">
+          <div class="role-icon-wrapper">
+            <i class="pi pi-user-edit"></i>
+          </div>
+          <div class="role-info">
+            <span class="role-name">مدير مشغل</span>
+            <span class="role-desc">إدارة الطلبات والعملاء</span>
+          </div>
+          <div class="active-check" *ngIf="selectedRole === 'manager'">
+            <i class="pi pi-check-circle"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="input-field-group">
+      <label class="field-label">كلمة المرور المؤقتة</label>
+      <div class="custom-input-group">
+        <i class="pi pi-lock input-icon"></i>
+        <input type="password" formControlName="password" placeholder="••••••••" class="custom-input" />
+      </div>
+    </div>
+
+    <button type="submit" class="master-submit-btn">
+      <span class="btn-label">تثبيت الموظف الجديد</span>
+      <i class="pi pi-user-plus btn-icon"></i>
+    </button>
+
+  </form>
+
+</div>

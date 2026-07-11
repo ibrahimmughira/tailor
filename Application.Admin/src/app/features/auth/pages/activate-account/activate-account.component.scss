@@ -1,0 +1,179 @@
+// متغيرات الألوان للحفاظ على الهوية البصرية للأتيليه
+$gold-primary: #f59e0b;
+$gold-light: #ffc174;
+$text-muted: rgba(216, 195, 173, 0.4);
+$input-bg: rgba(0, 0, 0, 0.2);
+
+.auth-step-wrapper {
+  width: 100%;
+}
+
+// هيكل شريط الخطوات المتطور
+.stepper-container {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+
+  .stepper-line-back {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    right: 1rem;
+    height: 2px;
+    background: rgba(216, 195, 173, 0.1);
+    z-index: 1;
+    border-radius: 9999px;
+  }
+
+  .stepper-line-progress {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    height: 2px;
+    background: linear-gradient(to left, #{$gold-primary}, #{$gold-light});
+    z-index: 2;
+    border-radius: 9999px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+// عناصر الخطوة الفردية
+.step-item {
+  display: flex;
+  flex-col: items-center;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 3;
+
+  .step-circle {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: #1e293b;
+    color: $text-muted;
+    transition: all 0.4s ease;
+  }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: $text-muted;
+    transition: color 0.3s ease;
+  }
+
+  // تأثيرات الخطوة النشطة (Active)
+  &.active {
+    .step-circle {
+      background-color: $gold-primary;
+      color: #000;
+      border-color: $gold-primary;
+      transform: scale(1.12);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+    }
+    .step-label {
+      color: $gold-light;
+    }
+  }
+
+  // تأثيرات الخطوة المكتملة (Completed)
+  &.completed {
+    .step-circle {
+      background-color: $gold-primary;
+      color: #000;
+      border-color: $gold-primary;
+    }
+  }
+}
+
+// تحسين الحقول الزجاجية (Luxury Inputs)
+.luxury-input {
+  padding: 0.75rem 1rem !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background-color: $input-bg !important;
+  color: #fff !important;
+  transition: all 0.3s ease !important;
+
+  &:focus {
+    border-color: rgba(245, 158, 11, 0.5) !important;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.15) !important;
+    outline: none !important;
+  }
+
+  &.pin-input {
+    letter-spacing: 0.4em;
+    font-family: monospace;
+    &::placeholder {
+      letter-spacing: normal;
+      font-family: sans-serif;
+    }
+  }
+}
+
+// حركات الأنيميشن (Keyframes & Animations)
+.step-form-animate {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.success-animate {
+  animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+  .success-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background-color: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    margin-bottom: 1rem;
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.2);
+    animation: pulseGlow 2s infinite ease-in-out;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.4);
+    transform: scale(1.03);
+  }
+}
+

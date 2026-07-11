@@ -1,0 +1,9 @@
+﻿global using Application.Core.IServices;
+global using Application.Core.ViewModels;
+global using Application.Shared;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.AspNetCore.Authorization;
+global using Application.Core.Dtos;
+global using Application.Domain.Entities;
+global using Microsoft.AspNetCore.Identity;
+global using AutoMapper;

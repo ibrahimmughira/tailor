@@ -1,0 +1,12 @@
+﻿@model List<Category>
+
+<div class="flex flex-col gap-3">
+    <label class="font-semibold">اختر نوع الملبس</label>
+    <select id="garmentSelect" class="border rounded p-2">
+        <option value="">-- اختر المنتج --</option>
+        @foreach (var g in Model)
+        {
+            <option value="@g.Id">@g.Name</option>
+        }
+    </select>
+</div>

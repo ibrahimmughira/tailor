@@ -1,0 +1,154 @@
+<p-toast position="top-left"></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="p-4 md:p-6 rtl bg-gray-50 min-h-screen">
+  <div class="max-w-full mx-auto">
+    <!-- رأس الصفحة -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">المخزون</h1>
+        <p class="text-gray-500 mt-1">إدارة الأقمشة، الأزرار، الخيوط وجميع المكونات</p>
+      </div>
+      <p-button 
+        label="إضافة مكون جديد" 
+        icon="pi pi-plus" 
+        (onClick)="openAddDialog()" 
+        severity="primary"
+        styleClass="px-5 py-2">
+      </p-button>
+    </div>
+
+    <!-- بطاقة الجدول -->
+    <p-card styleClass="shadow-sm border-0 overflow-hidden">
+      <!-- شريط الأدوات (بحث وفلتر) -->
+      <div class="flex flex-col md:flex-row gap-4 mb-4">
+        <div class="flex-1 relative">
+          <span class="absolute inset-y-0 right-3 flex items-center text-gray-400">
+            <i class="pi pi-search"></i>
+          </span>
+          <input 
+            type="text" 
+            pInputText 
+            [(ngModel)]="searchTerm" 
+            placeholder="بحث بالاسم، اللون، الخامة..." 
+            class="w-full pr-10" />
+          @if (searchTerm()) {
+            <button 
+              class="absolute inset-y-0 left-3 flex items-center text-gray-400 hover:text-gray-600"
+              (click)="clearSearch()">
+              <i class="pi pi-times"></i>
+            </button>
+          }
+        </div>
+        <div class="w-full md:w-64">
+          <p-select 
+            [options]="typeFilterOptions()" 
+            [(ngModel)]="selectedType" 
+            optionLabel="label" 
+            optionValue="value"
+            placeholder="فلتر حسب النوع" 
+            styleClass="w-full"
+            [showClear]="true"
+            (onClear)="clearTypeFilter()">
+            <ng-template pTemplate="selectedItem" let-selected>
+              <span>{{ selected?.label || 'فلتر حسب النوع' }}</span>
+            </ng-template>
+          </p-select>
+        </div>
+      </div>
+
+      <!-- جدول المكونات -->
+      <p-table 
+        [value]="filteredComponents()" 
+        [paginator]="true" 
+        [rows]="10" 
+        [rowsPerPageOptions]="[5, 10, 20, 50]"
+        [showCurrentPageReport]="true"
+        currentPageReportTemplate="عرض {first} - {last} من {totalRecords} مكون"
+        styleClass="p-datatable-sm p-datatable-gridlines"
+        [tableStyle]="{ 'min-width': '60rem' }"
+        [globalFilterFields]="['name', 'type']"
+        responsiveLayout="scroll">
+        
+        <!-- صورة -->
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 70px;">صورة</th>
+            <th pSortableColumn="name">الاسم <p-sortIcon field="name"></p-sortIcon></th>
+            <th pSortableColumn="type">النوع <p-sortIcon field="type"></p-sortIcon></th>
+            <th>خصائص</th>
+            <th pSortableColumn="quantity">الكمية <p-sortIcon field="quantity"></p-sortIcon></th>
+            <th pSortableColumn="unitPrice">سعر الوحدة <p-sortIcon field="unitPrice"></p-sortIcon></th>
+            <th>القيمة الإجمالية</th>
+            <th style="width: 120px;">إجراءات</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-comp>
+          <tr>
+            <td>
+              @if (comp.image) {
+                <img [src]="comp.image" class="w-12 h-12 object-cover rounded-md border" alt="صورة المكون" />
+              } @else {
+                <div class="w-12 h-12 bg-gray-100 rounded-md border flex items-center justify-center text-gray-400">
+                  <i class="pi pi-image"></i>
+                </div>
+              }
+            </td>
+            <td class="font-medium">{{ comp.name }}</td>
+            <td>
+              <p-tag [value]="getTypeLabel(comp.type)" [severity]="getTypeSeverity(comp.type)" styleClass="text-sm"></p-tag>
+            </td>
+            <td>
+              <span class="text-sm text-gray-600">{{ getAttributeSummary(comp) }}</span>
+            </td>
+            <td>{{ comp.quantity }}</td>
+            <td>{{ comp.unitPrice | currency:'EGP':'symbol':'1.2-2' }}</td>
+            <td class="font-semibold">{{ (comp.quantity * comp.unitPrice) | currency:'EGP':'symbol':'1.2-2' }}</td>
+            <td>
+              <div class="flex gap-1">
+                <p-button 
+                  icon="pi pi-pencil" 
+                  (onClick)="editComponent(comp)" 
+                  severity="info" 
+                  text 
+                  rounded
+                  pTooltip="تعديل"
+                  tooltipPosition="top">
+                </p-button>
+                <p-button 
+                  icon="pi pi-trash" 
+                  (onClick)="confirmDelete(comp)" 
+                  severity="danger" 
+                  text 
+                  rounded
+                  pTooltip="حذف"
+                  tooltipPosition="top">
+                </p-button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="8" class="text-center py-6 text-gray-500">
+              <i class="pi pi-inbox text-4xl mb-3 text-gray-300"></i>
+              <p class="text-lg">لا توجد مكونات في المخزون</p>
+              <p class="text-sm mt-1">اضغط على "إضافة مكون جديد" للبدء</p>
+            </td>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="summary">
+          <div class="flex items-center justify-between">
+            <span>إجمالي المكونات: {{ filteredComponents().length }}</span>
+            <span class="text-sm text-gray-500">القيمة الإجمالية للمخزون: 
+              {{ totalInventoryValue() | currency:'EGP':'symbol':'1.2-2' }}
+            </span>
+          </div>
+        </ng-template>
+      </p-table>
+    </p-card>
+  </div>
+</div>

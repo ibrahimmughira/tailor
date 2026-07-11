@@ -1,0 +1,69 @@
+﻿@model Order
+@{
+    ViewData["Title"] = "تعديل الطلب #" + Model.Id;
+}
+
+<div class="max-w-4xl mx-auto p-4">
+    <h2 class="text-2xl font-bold mb-6 text-center">تعديل الطلب #@Model.Id</h2>
+
+    <!-- شريط الخطوات (Stepper) -->
+    <div id="stepperHeader" class="flex justify-between mb-8 border-b pb-2">
+        <div class="step" data-step="1">العميل</div>
+        <div class="step" data-step="2">المنتج</div>
+        <div class="step" data-step="3">المقاسات</div>
+        <div class="step" data-step="4">المكونات</div>
+        <div class="step" data-step="5">التصميم</div>
+        <div class="step" data-step="6">التأكيد</div>
+    </div>
+
+    <!-- محتوى الخطوات -->
+    <form id="orderForm">
+        <!-- الخطوة 1: العميل -->
+        <div class="step-content" id="step1">
+            @await Html.PartialAsync("Components/DeepSeek/_CustomerStep", new List<Customer>())
+            @* في وضع التعديل لن نعرض نموذج البحث بشكل نشط؛ بل سنعرض بيانات العميل عبر JS *@
+        </div>
+
+        <!-- الخطوة 2: المنتج -->
+        <div class="step-content hidden" id="step2">
+            @await Html.PartialAsync("Components/DeepSeek/_GarmentStep", ViewBag.Categories as List<Category>)
+        </div>
+
+        <!-- الخطوة 3: المقاسات (تحميل ديناميكي) -->
+        <div class="step-content hidden" id="step3"></div>
+
+        <!-- الخطوة 4: المكونات (تحميل ديناميكي) -->
+        <div class="step-content hidden" id="step4">
+            @await Html.PartialAsync("Components/DeepSeek/_ComponentsStep")
+        </div>
+
+        <!-- الخطوة 5: التصميم (تحميل ديناميكي) -->
+        <div class="step-content hidden" id="step5"></div>
+
+        <!-- الخطوة 6: التأكيد (تحميل ديناميكي) -->
+        <div class="step-content hidden" id="step6"></div>
+    </form>
+
+    <!-- أزرار التنقل -->
+    <div class="flex justify-between mt-6">
+        <button id="prevBtn" class="bg-gray-300 px-4 py-2 rounded hidden" onclick="prevStep()">السابق</button>
+        <button id="nextBtn" class="bg-blue-500 text-white px-4 py-2 rounded" onclick="nextStep()">التالي</button>
+        <button id="submitBtn" class="bg-green-500 text-white px-4 py-2 rounded hidden" onclick="submitOrder()">حفظ التعديلات</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // حقن بيانات الطلب القادمة من السيرفر
+        window.orderData = @Html.Raw(ViewBag.OrderData);
+
+        // التأكد من أن البيانات موجودة
+        console.log('Edit mode data:', window.orderData);
+
+        // بدء الـ Stepper مباشرة في وضع التعديل بعد تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            initOrderStepper('edit');
+        });
+    </script>
+    <script src="~/js/orderStepper.js"></script>
+}

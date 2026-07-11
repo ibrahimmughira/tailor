@@ -1,0 +1,18 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+// تعديل طفيف لـ OverlayPanel ليتناسب مع RTL (إذا كنت تستخدم العربية)
+::ng-deep {
+  .p-overlaypanel .p-overlaypanel-content {
+    padding: 0;
+  }
+  
+  .p-menu {
+    width: 15rem;
+    .p-menuitem-link .p-menuitem-icon {
+      margin-left: 0.75rem;
+    }
+  }
+}

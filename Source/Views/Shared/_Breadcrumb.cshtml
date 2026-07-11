@@ -1,0 +1,47 @@
+﻿@{
+
+    var Path = Context.Request.Path.ToString().Split("/").ToList();
+    Path.RemoveAll(e => e=="");
+    string? home = "Home";
+    string? Controller = "";
+    string? Action = null;
+
+    if (Path.Count()>0) {
+        if (Path[0].ToLower()!="home") {
+            Controller=Path[0];
+        }
+    }
+    if (Path.Count()>1) {
+        Action=Path[1];
+    }
+
+}
+
+<ol class="ms-3 flex items-center whitespace-nowrap px-6">
+    <li class="flex items-center text-sm text-gray-800 dark:text-neutral-400">
+        <a href="/home/">
+            <i class="fa-solid fa-house px-2"></i>
+            @home.ToUpper()
+        </a>
+        @if (!string.IsNullOrEmpty(Controller)) {
+            <svg class="shrink-0 mx-3 size-2.5 overflow-visible text-gray-400 dark:text-neutral-500" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1L10.6869 7.16086C10.8637 7.35239 10.8637 7.64761 10.6869 7.83914L5 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        }
+    </li>
+    @if (!string.IsNullOrEmpty(Controller)) {
+        <li class="flex items-center text-sm text-gray-800 dark:text-neutral-400">
+            <a href="/@Controller/">
+                @Controller.ToUpper()
+            </a>
+            @if (!string.IsNullOrEmpty(Action)) {
+                <svg class="shrink-0 mx-3 size-2.5 overflow-visible text-gray-400 dark:text-neutral-500" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 1L10.6869 7.16086C10.8637 7.35239 10.8637 7.64761 10.6869 7.83914L5 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            }
+        </li>
+    }
+    @if ((!string.IsNullOrEmpty(Action))) {
+        <li class="flex items-center text-sm text-gray-800 dark:text-neutral-400">
+            <a href="/@Action/">
+                @Action.ToUpper()
+            </a>
+        </li>
+    }
+</ol>

@@ -1,0 +1,73 @@
+<div class="register-wrapper">
+
+  <div class="form-header animate-fade-in">
+    <h2 class="form-title">الانضمام إلى المشغل</h2>
+    <p class="form-subtitle">أنشئ حسابك لتنسج قصة نجاحك وتدير أزياءك بدقة</p>
+  </div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+
+    <div class="input-field-group">
+      <label for="fullName" class="field-label">الاسم الكامل</label>
+      <div class="custom-input-group">
+        <i class="pi pi-user input-icon"></i>
+        <input
+          id="fullName"
+          type="text"
+          formControlName="fullName"
+          placeholder="عبدالله محمد"
+          class="custom-input" />
+      </div>
+    </div>
+
+    <div class="input-field-group">
+      <label for="email" class="field-label">البريد الإلكتروني</label>
+      <div class="custom-input-group">
+        <i class="pi pi-envelope input-icon"></i>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="name@atelier.com"
+          class="custom-input" />
+      </div>
+    </div>
+
+    <div class="input-field-group">
+      <label for="password" class="field-label">كلمة المرور</label>
+      <div class="custom-input-group">
+        <i class="pi pi-lock input-icon"></i>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          class="custom-input" />
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1 mt-1 terms-row">
+      <p-checkbox
+        formControlName="acceptTerms"
+        [binary]="true"
+        inputId="acceptTerms"
+        styleClass="custom-checkbox">
+      </p-checkbox>
+      <label for="acceptTerms" class="checkbox-label">
+        أوافق على <a routerLink="/auth/terms" class="gold-link">شروط الخدمة</a> و <a routerLink="/auth/privacy" class="gold-link">سياسة الخصوصية</a>
+      </label>
+    </div>
+
+    <button type="submit" class="master-submit-btn">
+      <span class="btn-label">إنشاء حساب جديد</span>
+      <i class="pi pi-user-plus btn-icon"></i>
+    </button>
+
+    <div class="form-footer-link">
+      <span>لديك حساب بالفعل؟</span>
+      <a routerLink="/auth/login" class="gold-link font-semibold">تسجيل الدخول</a>
+    </div>
+
+  </form>
+
+</div>

@@ -1,0 +1,223 @@
+// لوحة الألوان الملكية المصقولة (The Midnight Atelier Palette)
+$text-silver: #f1f5f9;
+$text-muted-slate: #94a3b8;
+$gold-tailor: #d97706;
+$gold-glow: rgba(217, 119, 6, 0.15);
+$card-input-bg: rgba(15, 23, 42, 0.6);
+$global-border: rgba(255, 255, 255, 0.08);
+
+.register-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  direction: rtl;
+}
+
+/* ==========================================================================
+   قسم الهيدر الفاخر (Luxury Form Header)
+   ========================================================================== */
+.form-header {
+  text-align: center;
+  position: relative;
+  padding-bottom: 0.5rem;
+
+  .form-title {
+    font-size: 1.65rem;
+    font-weight: 850;
+    background: linear-gradient(135deg, #ffffff 30%, #fcd34d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.5px;
+  }
+
+  .form-subtitle {
+    font-size: 0.85rem;
+    color: $text-muted-slate;
+    line-height: 1.5;
+    max-width: 340px;
+    margin: 0 auto;
+    font-weight: 500;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -0.5rem;
+    left: 25%;
+    right: 25%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba($gold-tailor, 0.3), transparent);
+  }
+}
+
+// نموذج الإدخال
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.input-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+// التنسيق الموحد للحقول لمنع عيوب الأبعاد
+.custom-input-group {
+  display: flex;
+  align-items: center;
+  background: $card-input-bg;
+  border: 1px solid $global-border;
+  border-radius: 0.75rem;
+  padding: 0.3rem 0.85rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:focus-within {
+    border-color: rgba($gold-tailor, 0.4);
+    box-shadow: 0 0 0 3px rgba($gold-tailor, 0.1);
+    background: rgba(15, 23, 42, 0.8);
+  }
+
+  .input-icon {
+    color: $text-muted-slate;
+    font-size: 0.95rem;
+    margin-left: 0.6rem;
+  }
+
+  .custom-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: $text-silver;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.65rem 0;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+// روابط المساعدة والنصوص الملونة بالذهبي النحاسي
+.gold-link {
+  font-size: 0.85rem;
+  color: rgba($gold-tailor, 0.95);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover { color: #f59e0b; }
+}
+
+.terms-row {
+  margin-bottom: 0.25rem;
+}
+
+.checkbox-label {
+  font-size: 0.8rem;
+  color: $text-muted-slate;
+  cursor: pointer;
+  user-select: none;
+  margin-right: 0.5rem;
+  font-weight: 500;
+}
+
+::v-deep .custom-checkbox .p-checkbox-box {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  background: $card-input-bg !important;
+  border-radius: 0.35rem;
+
+  &.p-highlight {
+    border-color: $gold-tailor !important;
+    background: $gold-tailor !important;
+    .p-checkbox-icon { color: #0f172a !important; }
+  }
+}
+
+/* ==========================================================================
+   زر التسجيل المصقول بالكامل (The Haute Couture Submit Button)
+   ========================================================================== */
+.master-submit-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  background: linear-gradient(135deg, #111625 0%, #090d16 100%);
+  border: 1px solid rgba($gold-tailor, 0.25);
+  color: $text-silver;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: 0.8rem;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0px rgba(255, 255, 255, 0.05);
+
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+
+  .btn-label {
+    letter-spacing: 0.3px;
+    font-weight: 600;
+  }
+
+  .btn-icon {
+    font-size: 0.85rem;
+    color: rgba($text-silver, 0.8);
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, #161d30 0%, #0f1524 100%);
+    border-color: rgba($gold-tailor, 0.5);
+    transform: translateY(-1px);
+
+    box-shadow:
+      0 12px 24px -6px rgba(0, 0, 0, 0.6),
+      0 0 15px $gold-glow;
+
+    .btn-icon {
+      transform: translateX(-3px); /* تأثير حركي خفيف لأيقونة إضافة المستخدم */
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 15px -6px rgba(0, 0, 0, 0.5);
+  }
+}
+
+// رابط التبديل السفلي (لديك حساب بالفعل؟)
+.form-footer-link {
+  text-align: center;
+  font-size: 0.85rem;
+  color: $text-muted-slate;
+  margin-top: 0.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+// أنيميشن الظهور التدريجي الناعم
+.animate-fade-in { animation: fadeInDownField 0.6s ease-out forwards; }
+@keyframes fadeInDownField {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

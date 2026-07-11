@@ -1,0 +1,46 @@
+<div class="p-4">
+  <h2 class="text-xl font-semibold mb-4">
+    {{ isEditMode() ? 'تعديل الفئة' : 'إضافة فئة جديدة' }}
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+    <div class="p-float-label">
+      <input pInputText id="name" formControlName="name" class="w-full" autocomplete="off" />
+      <label for="name">اسم الفئة</label>
+    </div>
+    @if (form.controls.name.invalid && form.controls.name.dirty) {
+      <p-message severity="error" text="الاسم مطلوب ولا يمكن أن يكون فارغًا"></p-message>
+    }
+
+    <div class="flex flex-col gap-1">
+      <label class="text-sm font-medium">النوع <span class="text-red-500">*</span></label>
+      <p-select
+        [options]="categoryTypes"
+        formControlName="type"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+    <div class="flex justify-end gap-2 pt-2">
+      <button
+        pButton
+        type="button"
+        label="إلغاء"
+        class="p-button-outlined p-button-secondary"
+        (click)="close()"
+        [disabled]="submitting()"
+      ></button>
+      <button
+        pButton
+        type="submit"
+        [label]="isEditMode() ? 'تعديل' : 'إضافة'"
+        [disabled]="form.invalid || submitting()"
+      ></button>
+    </div>
+  </form>
+
+  @if (submitting()) {
+    <div class="flex justify-center mt-3">
+      <p-progressSpinner strokeWidth="4" styleClass="w-4 h-4"></p-progressSpinner>
+    </div>
+  }
+</div>

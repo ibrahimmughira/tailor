@@ -1,0 +1,59 @@
+<div class="login-wrapper">
+
+  <div class="form-header">
+    <h2 class="form-title">قصة إبداع جديدة</h2>
+    <p class="form-subtitle">سجل دخولك لتبدأ في حياكة تفاصيل طلباتك اليوم</p>
+  </div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+
+    <div class="input-field-group">
+      <label for="email" class="field-label">البريد الإلكتروني</label>
+      <div class="custom-input-group">
+        <i class="pi pi-envelope input-icon"></i>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="name@atelier.com"
+          class="custom-input" />
+      </div>
+    </div>
+
+    <div class="input-field-group">
+      <div class="flex justify-between items-center mb-1">
+        <label for="password" class="field-label">كلمة المرور</label>
+        <a routerLink="/auth/forgot-password" class="forgot-password-link">نسيت كلمة السر؟</a>
+      </div>
+      <div class="custom-input-group">
+        <i class="pi pi-lock input-icon"></i>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          class="custom-input" />
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1 mt-1">
+      <p-checkbox
+        formControlName="rememberMe"
+        [binary]="true"
+        inputId="rememberMe"
+        styleClass="custom-checkbox">
+      </p-checkbox>
+      <label for="rememberMe" class="checkbox-label">تذكرني كمصمم معتمد</label>
+    </div>
+
+<button
+  pButton
+  type="submit"
+  label="دخول إلى المشغل"
+  icon="pi pi-arrow-left"
+  class="master-submit-btn">
+</button>
+
+  </form>
+
+</div>

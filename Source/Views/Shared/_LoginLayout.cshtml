@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="~/css/output.css" asp-append-version="true" />
+    <title>@ViewBag.Title</title>
+</head>
+<body class="dark:bg-slate-800">
+
+    <main class="h-screen">
+        <div class="text-blue-700/100 sticky top-0 flex w-full items-center justify-start p-5 text-4xl">
+            <span class="">
+                <i class="fa-brands fa-instalod"></i>
+            </span>
+            <span class="ps-2">Tailor</span>
+        </div>
+        @RenderBody()
+    </main>
+    <partial name="_SpeedDial" />
+    <script src="~/jquery/jquery.min.js" asp-append-version="true"></script>
+    <script src="~/lib/fontawesome-free-6.6.0-web/js/all.min.js" asp-append-version="true"></script>
+    <script src="~/lib/preline/preline.js" asp-append-version="true"></script>
+    <script src="~/lib/flowbite/js/flowbite.min.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", false)
+</body>
+</html>
